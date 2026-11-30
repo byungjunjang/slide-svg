@@ -177,6 +177,31 @@ Read `references/image-generator.md`
 
 ---
 
+### Step 5b: SVG 일러스트 (요청한 덱만)
+
+🚧 **GATE**: Step 4 완료. 사용자가 일러스트·삽화를 요청했고 §h 에서 **E** 와 스타일 1개가 확정됐다. 아니면 이 절을 건너뛴다.
+
+`.claude/skills/illustration-mengto/SKILL.md` 를 읽는다. 그리는 규칙은 그 스킬이 정하고, 이 절은 슬라이드에 넣는 방법만 정한다.
+
+1. **실행 환경 확인** — Node, `playwright-core`, Chrome 이 필요하다. 확정한 스타일 폴더에서 예시 1장을 렌더해 본다: `node scripts/render.mjs examples/<아무 예시>.svg <임시>.png` (Windows 는 `CHROME_PATH` 지정). 실패하면 멈추고 빠진 것을 보고한다. 다른 생성기로 대신하지 않는다.
+2. **스타일은 덱에 하나** — `design_spec.md` 에 적힌 스타일만 쓴다. 다른 스타일의 STYLE.md 는 읽지 않는다.
+3. **장수** — 사용자가 수를 말하지 않으면 덱당 최대 3장. 1장에 2~7분, 토큰 13만~18만이 든다.
+4. **슬롯마다 정하는 것** — 장면 한 줄(누가 무엇을 하는가), 크기, 파일 이름 `images/<slot_name>.svg`.
+   - 본문 슬라이드: 스팟 삽화 `viewBox="0 0 480 360"`. 글과 나란히 놓는다.
+   - 표지·간지: 16:9 삽화 `viewBox="0 0 480 270"` (스킬 색인의 「16:9 삽화」 절). 본문에는 쓰지 않는다.
+   - 삽화 안에 문장을 넣지 않는다. 글은 슬라이드가 맡는다.
+5. **그리기** — 슬롯당 1장. 일반 sub-agent 를 쓸 수 있으면 슬롯당 1개를 동시에 띄운다. 삽화는 덱 문맥이 필요 없으므로 「메인 에이전트 단독 SVG 생성」 규칙의 예외다(슬라이드 페이지 SVG 는 예외가 아니다). 넘기는 것: 스킬 경로, 스타일 이름, 장면 한 줄, viewBox, 출력 경로, "lint 를 통과시키고 PNG 를 열어 확인한다". sub-agent 가 없으면 직렬로 그린다.
+6. **PNG 로 바꾼다** — 스타일 폴더에서
+   - 스팟: `node scripts/render.mjs <project_path>/images/<slot_name>.svg <project_path>/images/<slot_name>.png --scale 4` (1920×1440)
+   - 16:9: 같은 명령에 `--zoom 0,0,480,270` 을 더한다 (1920×1080)
+   - PNG 를 Read 로 열어 깨진 곳이 없는지 본다. SVG 원본은 `images/` 에 남긴다.
+7. **슬라이드에는 PNG 를 넣는다** — `<image href="../images/<slot_name>.png" x=".." y=".." width=".." height=".." preserveAspectRatio="xMidYMid meet"/>`. 상자 비율은 그림과 같게 한다(4:3 또는 16:9). 삽화 SVG 를 페이지 SVG 안에 풀어 넣지 않는다 — 삽화는 `clipPath`·`pattern`·`mask`·`filter`·`matrix()` 를 쓰고 변환기는 이를 도형으로 바꾸지 못한다. PPTX 안에서 삽화는 그림 1개다.
+8. **색은 고치지 않는다** — 삽화는 스타일의 팔레트를 그대로 쓴다. 테마 액센트로 hex 를 바꾸지 않는다(스타일 규칙과 lint 가 깨진다). 테마와의 어울림은 §h 의 스타일 추천으로 맞춘다. PNG 는 `--strict-theme` 색 검사 대상이 아니다.
+
+**✅ Checkpoint** — 슬롯마다 `images/<slot_name>.svg` 와 `images/<slot_name>.png` 가 있고 PNG 를 눈으로 확인했다 → Step 6.
+
+---
+
 ### Step 6: Executor Phase
 
 🚧 **GATE**: Step 4 (and Step 5 if triggered) complete; Step 4.5 quality floor verified; all prerequisite deliverables are ready.

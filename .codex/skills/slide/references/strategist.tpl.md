@@ -125,6 +125,7 @@ Font OTFs are at `assets/fonts/`. Distribute with the PPTX for recipients who wi
 | **B** | User-provided | Has existing image assets |
 | **C** | AI-generated (active-theme style) | Concept explanations, hero illustrations — minimal flat, muted/pastel, clean solid {{TOKEN:colors.bg}} bg |
 | **D** | Placeholders | Images to be added later |
+| **E** | Hand-written SVG illustrations (`illustration-mengto`) | Only when the user asks for illustrations (일러스트·삽화). Drawn as SVG, placed as PNG — `executor-steps-4-6.md` Step 5b |
 
 Anti-slop Rule 13 bans decorative-only images; every image must explain the content. Brand character: `{{TOKEN:assets.character|optional}}`. When provided, it is available for instructor-persona slides; when not, do not invent a stand-in.
 
@@ -177,6 +178,8 @@ Anti-slop Rule 13 bans decorative-only images; every image must explain the cont
 Core logic: The layout container's aspect ratio must closely match the image's original ratio. Never force a wide image into a square container or a portrait image into a narrow horizontal strip.
 
 > **Multi-image slides**: When multiple images appear on one page, use the grid formulas in the "Multi-Image Layout" section of `references/image-layout-spec.md`.
+
+**When E is selected**, recommend **one** style from `.codex/skills/illustration-mengto/SKILL.md` with a one-line reason and confirm it with the other items — one deck, one style. The illustration keeps its own palette, so pick the style by how it sits on the active theme: white-background styles (`flat`, `flat-with-black`, `line-interior`, `ink-sketch`, `isometric-mono`) blend into a light slide; styles with their own paper or colour ground (`halftone-line`, `one-line`, `two-colour-brush`, `vintage-emblem`, `teal-spot`, `framed-panel`, `grainy-gouache`) read as a framed picture. For an indigo/violet accent prefer `flat` or `line-interior`; for any other accent prefer a near-monochrome style (`halftone-line`, `flat-with-black`). Record the style in `design_spec.md` §VIII and list each illustration as an image row (Type `Illustration`, Status `Pending generation`, Generation description = the scene in one line). Default cap: 3 per deck unless the user names a count. Spot (480×360, 4:3) on body slides; 16:9 only on cover / section dividers.
 
 > **Pipeline handoff**: When C) AI generation is selected, proceed to Image_Generator automatically after writing the spec. Once images are collected in `images/`, proceed to Executor.
 

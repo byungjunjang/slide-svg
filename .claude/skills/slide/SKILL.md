@@ -206,6 +206,8 @@ cp ${SKILL_DIR}/templates/layouts/$THEME/design_spec.md <project_path>/templates
 - 🔒 **호스트 백엔드 락**: Claude Code는 vendored `/codex-image`, Codex는 내장 `imagegen` 스킬 / `image_gen` 도구만. 다른 생성기(Gemini, DALL·E, Midjourney 등) 대체 금지 — 백엔드 실패/불가 시 `image_prompts.md`를 보존하고 halt, 정확한 블로커 보고. 슬롯 silent skip 금지.
 - 슬롯당 1장, 직렬 생성 — 파일 존재를 확인하고 Read 로 열어 프롬프트와 맞는지 본 뒤 다음 슬롯(`/codex-image` Step 6). 슬롯을 다시 생성하려면 거부한 PNG 를 먼저 지운다(`/codex-image` 는 기존 파일을 덮어쓰지 않는다). 사이즈 매핑(16:9 wide / 1:1 square / 3:4 portrait)은 상세 절차 참조.
 
+- **Step 5b — SVG 일러스트 (요청한 덱만)**: 사용자가 일러스트·삽화를 요청하고 §h 에서 E 가 확정됐을 때만. vendored `illustration-mengto` 스킬로 SVG 를 그리고 PNG 로 바꿔 `images/` 에 둔다. 덱에 스타일 하나, 기본 최대 3장. 절차: `references/executor-steps-4-6.md` Step 5b.
+
 ---
 
 ### Step 6: Executor Phase

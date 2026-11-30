@@ -54,7 +54,7 @@
 ## 디렉터리
 
 핵심 위치 요약:
-- 스킬: `.claude/skills/{slide, slide-plan, theme-init, chart-design, diagram-design, codex-image, upload-drive}/` — 각 스킬은 SKILL.md + references/ + scripts/
+- 스킬: `.claude/skills/{slide, slide-plan, theme-init, chart-design, diagram-design, codex-image, illustration-mengto, upload-drive}/` — 각 스킬은 SKILL.md + references/ + scripts/
 - 활성 테마 참조: `.claude/skills/slide/references/` (theme-active.json, design-system.md, anti-slop-*.md, …)
 - 테마 카탈로그: `.claude/skills/slide/assets/design-systems/`, 레이아웃 팩: `.claude/skills/slide/templates/layouts/<theme>/`
 - 공유 자산: `assets/fonts/` (Pretendard), `assets/icons/` (Tabler 풀 라이브러리, Claude Code 전용)
@@ -63,6 +63,10 @@
 ## 이미지 생성 백엔드
 
 🔒 **호스트별 백엔드 락**: Claude Code는 vendored `/codex-image` 스킬(Codex CLI OAuth 경유 `gpt-image-2`, API 키 불필요), Codex는 내장 `imagegen` 스킬 / `image_gen` 도구만. 다른 생성기 대체·silent fallback 금지 — preflight/실행 실패 시 Step 5는 halt하고 블로커 보고 (Claude Code는 `codex login status` 게이트). 모든 프롬프트에 `references/image-generator.md` §🔒의 활성 테마 Style Lock이 자동 prepend되며, 팔레트는 `/theme-init` 교체를 자동 추종한다. `codex-image`는 `.codex/skills` 미러에 패키징하지 않는다 (Codex 내장 기능과 중복). 호출 문법·사이즈 매핑·16:9 크롭 규칙 상세: `.claude/skills/slide/references/executor-steps-4-6.md` Step 5.
+
+## SVG 일러스트 (요청한 덱만)
+
+사용자가 일러스트·삽화를 넣어 달라고 하면 vendored `illustration-mengto` 스킬(`.claude/skills/illustration-mengto/`, mengto/skills MIT, 14종 스타일)로 그린다. Strategist 가 §h 에서 스타일 1개를 추천·확정하고(덱에 스타일 하나), Step 5b 에서 SVG 를 그려 PNG 로 바꾼 뒤 `images/` 에 두고 `<image>` 로 넣는다. 삽화는 PPTX 안에서 그림 1개다(도형 변환 안 함). 팔레트는 스타일 것을 그대로 쓴다. 기본 최대 3장, 본문은 480×360 스팟, 16:9 는 표지·간지만. Node·`playwright-core`·Chrome 이 필요하다(claude.ai 번들 미포함). 절차: `.claude/skills/slide/references/executor-steps-4-6.md` Step 5b.
 
 ## 차트 (데이터 기반)
 
