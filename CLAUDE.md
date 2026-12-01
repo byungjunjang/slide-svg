@@ -11,7 +11,7 @@
 **듀얼 모드 (Claude Code · claude.ai)**: 외부 MCP 서버, 브라우저 바이너리, 다른 스킬 폴더 참조 없음. 핵심 PPTX 빌드(`finalize_svg.py` + `svg_to_pptx.py`)는 100% 순수 Python (`python-pptx` + 자체 DrawingML XML 라이터). 시스템 바이너리(`cairo`, `pandoc`)는 모두 선택적이며 없으면 svglib + reportlab 경로로 자동 폴백.
 
 - **Claude Code 로컬**: 풀 라이브러리 모드. `.claude/skills/slide/` + 외부 `assets/icons/` (Tabler 6000+) + `assets/fonts/` (Pretendard) 모두 사용. 성능·완성도 100%.
-- **claude.ai 업로드**: essentials 모드. `.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/package_for_claude_ai.py`로 묶은 `output/slide-svg.skill`을 claude.ai 설정 → 플러그인 → Skills 에 올린다(이미 `slide-svg` 가 있으면 ⋯ → 새 버전 업로드). 외부 `assets/icons/`는 번들에 포함 안 됨 — 스킬 안에 동봉된 ~20개 essentials 아이콘만 인라인되고 그 외는 graceful skip(`[WARN] Icon not found`). 폰트는 기본 미동봉 (claude.ai 환경엔 폰트 설치 권한 없어 데드웨이트). `/theme-init`은 새 디자인을 굽는 용도라 Claude Code 로컬 전용, `/upload-drive`는 Google 인증 필요해 로컬 전용.
+- **claude.ai 업로드**: essentials 모드. `.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/package_for_claude_ai.py`로 묶은 `output/slide-svg.skill`을 claude.ai 설정 → 플러그인 → Skills 에 올린다(이미 `slide-svg` 가 있으면 ⋯ → 새 버전 업로드). 외부 `assets/icons/`는 번들에 포함 안 됨 — 스킬 안에 동봉된 ~20개 essentials 아이콘만 인라인되고 그 외는 graceful skip(`[WARN] Icon not found`). 폰트는 기본 미동봉 (claude.ai 환경엔 폰트 설치 권한 없어 데드웨이트). `/theme-init`은 새 디자인을 굽는 용도라 Claude Code 로컬 전용.
 
 **듀얼 호스트 (Claude Code · Codex)**: Codex(클라우드/웹)는 루트 `AGENTS.md`를 읽어 생성형 `.codex/skills` 미러로 같은 파이프라인을 실행한다. `.claude/skills`가 정본이고 `.codex/skills`는 `sync_codex_mirror.py` 생성물이므로 손으로 편집하지 말 것.
 
@@ -54,7 +54,7 @@
 ## 디렉터리
 
 핵심 위치 요약:
-- 스킬: `.claude/skills/{slide, slide-plan, theme-init, chart-design, diagram-design, codex-image, illustration-mengto, upload-drive}/` — 각 스킬은 SKILL.md + references/ + scripts/
+- 스킬: `.claude/skills/{slide, slide-plan, theme-init, chart-design, diagram-design, codex-image, illustration-mengto}/` — 각 스킬은 SKILL.md + references/ + scripts/
 - 활성 테마 참조: `.claude/skills/slide/references/` (theme-active.json, design-system.md, anti-slop-*.md, …)
 - 테마 카탈로그: `.claude/skills/slide/assets/design-systems/`, 레이아웃 팩: `.claude/skills/slide/templates/layouts/<theme>/`
 - 공유 자산: `assets/fonts/` (Pretendard), `assets/icons/` (Tabler 풀 라이브러리, Claude Code 전용)
