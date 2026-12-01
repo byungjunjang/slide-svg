@@ -29,15 +29,8 @@ from .pptx_notes import (
     create_notes_slide_xml, create_notes_slide_rels_xml,
 )
 from .pptx_slide_xml import (
-    ANIMATIONS_AVAILABLE, TRANSITIONS,
     create_slide_xml_with_svg, create_slide_rels_xml,
 )
-
-# Re-import create_transition_xml only if available
-try:
-    from pptx_animations import create_transition_xml
-except ImportError:
-    create_transition_xml = None
 
 
 def _append_relationship(
@@ -133,9 +126,6 @@ def create_pptx_with_native_svg(
     output_path: Path,
     canvas_format: str | None = None,
     verbose: bool = True,
-    transition: str | None = 'fade',
-    transition_duration: float = 0.5,
-    auto_advance: float | None = None,
     use_compat_mode: bool = True,
     notes: dict[str, str] | None = None,
     enable_notes: bool = True,
@@ -149,9 +139,6 @@ def create_pptx_with_native_svg(
         output_path: Output PPTX path.
         canvas_format: Canvas format key.
         verbose: Whether to output detailed information.
-        transition: Transition effect name.
-        transition_duration: Transition duration in seconds.
-        auto_advance: Auto-advance interval in seconds.
         use_compat_mode: Use Office compatibility mode (PNG + SVG dual format).
         notes: Notes dict, key is SVG stem, value is notes content.
         enable_notes: Whether to enable notes embedding.
@@ -210,9 +197,6 @@ def create_pptx_with_native_svg(
             print(f"  PNG renderer: {renderer_name} {renderer_status}")
         else:
             print(f"  Compatibility mode: Disabled (pure SVG)")
-        if transition:
-            trans_name = TRANSITIONS.get(transition, {}).get('name', transition) if TRANSITIONS else transition
-            print(f"  Transition effect: {trans_name}")
         if enable_notes and notes:
             print(f"  Speaker notes: {len(notes)} page(s)")
         elif enable_notes:
@@ -258,18 +242,6 @@ def create_pptx_with_native_svg(
                     slide_xml, media_files_dict, rel_entries = convert_svg_to_slide_shapes(
                         svg_path, slide_num=slide_num, verbose=verbose,
                     )
-
-                    # Add transition if specified
-                    if transition and ANIMATIONS_AVAILABLE and create_transition_xml:
-                        transition_xml = '\n' + create_transition_xml(
-                            effect=transition,
-                            duration=transition_duration,
-                            advance_after=auto_advance,
-                        )
-                        slide_xml = slide_xml.replace(
-                            '</p:sld>',
-                            transition_xml + '\n</p:sld>',
-                        )
 
                     # Write slide XML
                     slide_xml_path = extract_dir / 'ppt' / 'slides' / f'slide{slide_num}.xml'
@@ -355,9 +327,6 @@ def create_pptx_with_native_svg(
                         slide_num,
                         png_rid=png_rid, svg_rid=svg_rid,
                         width_emu=width_emu, height_emu=height_emu,
-                        transition=transition,
-                        transition_duration=transition_duration,
-                        auto_advance=auto_advance,
                         use_compat_mode=(use_compat_mode and slide_has_png),
                     )
                     with open(slide_xml_path, 'w', encoding='utf-8') as f:

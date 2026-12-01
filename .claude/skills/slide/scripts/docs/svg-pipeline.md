@@ -34,8 +34,6 @@ Convert project SVGs into PPTX.
 ./scripts/_py.sh scripts/svg_to_pptx.py <project_path> -s final --only legacy
 ./scripts/_py.sh scripts/svg_to_pptx.py <project_path> -s final --no-notes
 ./scripts/_py.sh scripts/svg_to_pptx.py <project_path> -s final --no-embed-fonts
-./scripts/_py.sh scripts/svg_to_pptx.py <project_path> -t none
-./scripts/_py.sh scripts/svg_to_pptx.py <project_path> -s final --auto-advance 3
 ```
 
 Behavior:

@@ -11,16 +11,10 @@ from .drawingml_utils import set_page_scale
 from .pptx_dimensions import CANVAS_FORMATS, get_project_info
 from .pptx_discovery import find_svg_files, find_notes_files
 from .pptx_builder import create_pptx_with_native_svg
-from .pptx_slide_xml import TRANSITIONS
 
 
 def main() -> None:
     """CLI entry point for the SVG to PPTX conversion tool."""
-    transition_choices = (
-        ['none'] + (list(TRANSITIONS.keys()) if TRANSITIONS
-                    else ['fade', 'push', 'wipe', 'split', 'strips', 'cover', 'random'])
-    )
-
     parser = argparse.ArgumentParser(
         description='PPT Master - SVG to PPTX Tool (Office Compatibility Mode)',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -31,17 +25,10 @@ Examples:
     %(prog)s examples/ppt169_demo --only legacy   # Only SVG image version
     %(prog)s examples/ppt169_demo -o out.pptx     # Explicit path (SVG ref -> out_svg.pptx)
 
-    # Disable transition / change transition effect
-    %(prog)s examples/ppt169_demo -t none
-    %(prog)s examples/ppt169_demo -t push --transition-duration 1.0
-
 SVG source directory (-s):
     output   - svg_output (original version)
     final    - svg_final (post-processed, recommended)
     <any>    - Specify a subdirectory name directly
-
-Transition effects (-t/--transition):
-    {', '.join(transition_choices)}
 
 Compatibility mode (enabled by default):
     - Automatically generates PNG fallback images, SVG embedded as extension
@@ -76,13 +63,6 @@ Speaker notes (enabled by default):
                             help='Only generate one version: native (editable shapes) or legacy (SVG image)')
     mode_group.add_argument('--native', action='store_true', default=False,
                             help='(Deprecated, now default) Convert SVG to native DrawingML shapes')
-
-    parser.add_argument('-t', '--transition', type=str, choices=transition_choices, default='fade',
-                        help='Page transition effect (default: fade, use "none" to disable)')
-    parser.add_argument('--transition-duration', type=float, default=0.4,
-                        help='Transition duration in seconds (default: 0.5)')
-    parser.add_argument('--auto-advance', type=float, default=None,
-                        help='Auto-advance interval in seconds (default: manual advance)')
 
     parser.add_argument('--no-notes', action='store_true',
                         help='Disable speaker notes embedding (enabled by default)')
@@ -151,15 +131,10 @@ Speaker notes (enabled by default):
     if enable_notes:
         notes = find_notes_files(project_path, svg_files)
 
-    transition = args.transition if args.transition != 'none' else None
-
     shared_kwargs = dict(
         svg_files=svg_files,
         canvas_format=canvas_format,
         verbose=verbose,
-        transition=transition,
-        transition_duration=args.transition_duration,
-        auto_advance=args.auto_advance,
         use_compat_mode=not args.no_compat,
         notes=notes,
         enable_notes=enable_notes,
