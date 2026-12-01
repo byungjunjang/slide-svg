@@ -142,24 +142,17 @@
 
   <!-- Structural divider -->
   <line x1="56" y1="672" x2="1224" y2="672" stroke="#E5E7EB" stroke-width="1"/>
-
-  <!-- Page number (bottom right) -->
-  <text x="1224" y="696"
-        font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="12.8" font-weight="500"
-        text-anchor="end"
-        fill="#9CA3AF">
-    03 / 12
-  </text>
 </svg>
 </div></figure><figure class="page"><figcaption>Content shell</figcaption><div class="frame"><?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <!-- Lecture Deck — 03 Content (theme-parametric; header/footer shell only; body composed by Executor) -->
+  <!-- Geometry = the user's Google Slides master deck (10×5.625in) × 4/3. No number pill, section label, .gm line, page number or source line: the presenter adds pills and page numbers in the master deck; sources go to the speaker notes -->
 
   <!-- Full-slide rect only for a non-white page — none on white -->
 
-  <!-- Headline bar: title at top (Headline) -->
-  <text x="56" y="96"
+  <!-- Title bar: accent bar + audience-facing title (Headline), one line -->
+  <rect x="52" y="84" width="14" height="42" fill="#4633E3"/>
+  <text x="88" y="116"
         font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
         font-size="32" font-weight="700"
         letter-spacing="-0.64"
@@ -167,37 +160,16 @@
     콘텐츠 셸 헤더라인
   </text>
 
-  <!-- Optional subtitle under headline (Label, uppercase, tracked) -->
-  <text x="56" y="124"
-        font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="12.8" font-weight="600"
-        letter-spacing="0.64"
-        fill="#6B7280">
-    CONTENT
-  </text>
-
-  <!-- Thin accent rule under headline (editorial) -->
-  <rect x="56" y="140" width="48" height="2" fill="#4633E3"/>
-
   <!-- CONTENT AREA (Executor fills this region freely) -->
-  <!-- x=56, y=160, w=1168, h=480 — everything above GM, below headline -->
+  <!-- x=56, y=160, w=1168, h=480 — below the title bar, above the bottom conclusion -->
 
-  <!-- Governing Message (GM) — mandatory on every content slide, centered, bottom 64px -->
+  <!-- Optional bottom conclusion — only when the page needs a takeaway its body does not state; delete otherwise. Large (24.89px = the master deck's 14pt on a 10in page), centered; two lines: y=650 and y=682, body ends by y=616 -->
   <text x="640" y="680"
         font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="15.2" font-weight="700"
+        font-size="24.89" font-weight="700"
         text-anchor="middle"
-        fill="#6B7280">
-    거버닝 메시지는 모든 콘텐츠 슬라이드 하단에 한 줄
-  </text>
-
-  <!-- Page number (bottom right, caption) -->
-  <text x="1224" y="696"
-        font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="12.8" font-weight="500"
-        text-anchor="end"
-        fill="#9CA3AF">
-    03 / 12
+        fill="#1A1A1A">
+    본문이 결론을 말하지 않을 때만 크게 쓴 하단 결론
   </text>
 </svg>
 </div></figure><figure class="page"><figcaption>Ending shell</figcaption><div class="frame"><?xml version="1.0" encoding="UTF-8"?>
@@ -258,8 +230,8 @@
 </div></figure></div>
 <h2>Sample content layouts</h2>
 <div class="grid"><figure class="page"><figcaption>stat row.tpl (sample content)</figcaption><div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
-  <text x="56" y="92" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="500" fill="#6B7280" letter-spacing="2">CONTENT · 샘플 레이아웃</text>
-  <text x="56" y="150" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="44" font-weight="700" fill="#1A1A1A">핵심 지표 세 가지</text>
+  <rect x="52" y="84" width="14" height="42" fill="#4633E3"/>
+  <text x="88" y="116" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="32" font-weight="700" fill="#1A1A1A">도입 효과는 세 지표로 보세요</text>
   <rect x="56" y="226" width="360" height="280" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
   <text x="92" y="338" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="76" font-weight="800" fill="#4633E3">87%</text>
   <text x="92" y="392" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="24" font-weight="600" fill="#1A1A1A">도입 후 만족도</text>
@@ -272,12 +244,11 @@
   <text x="900" y="338" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="76" font-weight="800" fill="#4633E3">42h</text>
   <text x="900" y="392" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="24" font-weight="600" fill="#1A1A1A">주당 절감 시간</text>
   <text x="900" y="430" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="400" fill="#6B7280">팀 8인 기준</text>
-  <line x1="56" y1="636" x2="1224" y2="636" stroke="#6B7280" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="56" y="678" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="500" fill="#6B7280">거버닝 메시지는 모든 콘텐츠 슬라이드 하단에 한 줄</text>
+  <text x="640" y="680" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="24.89" font-weight="700" text-anchor="middle" fill="#1A1A1A">본문이 결론을 말하지 않을 때만 크게 쓴 하단 결론</text>
 </svg>
 </div></figure><figure class="page"><figcaption>two column.tpl (sample content)</figcaption><div class="frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
-  <text x="56" y="92" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="500" fill="#6B7280" letter-spacing="2">CONTENT · 샘플 레이아웃</text>
-  <text x="56" y="150" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="44" font-weight="700" fill="#1A1A1A">좌우 2단 구성</text>
+  <rect x="52" y="84" width="14" height="42" fill="#4633E3"/>
+  <text x="88" y="116" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="32" font-weight="700" fill="#1A1A1A">지금 진입을 추천합니다</text>
   <text x="56" y="244" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="26" font-weight="600" fill="#1A1A1A">왜 지금인가</text>
   <text x="56" y="296" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="400" fill="#6B7280">시장 전환이 가속되며 의사결정 창이</text>
   <text x="56" y="326" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="20" font-weight="400" fill="#6B7280">좁아지고 있다. 지금이 진입 적기다.</text>
@@ -290,8 +261,7 @@
   <text x="724" y="404" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="22" font-weight="500" fill="#1A1A1A">기존 워크플로우와 호환</text>
   <circle cx="700" cy="454" r="5" fill="#4633E3"/>
   <text x="724" y="462" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="22" font-weight="500" fill="#1A1A1A">단계적 롤아웃 가능</text>
-  <line x1="56" y1="636" x2="1224" y2="636" stroke="#6B7280" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="56" y="678" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="18" font-weight="500" fill="#6B7280">거버닝 메시지는 모든 콘텐츠 슬라이드 하단에 한 줄</text>
+  <text x="640" y="680" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif" font-size="24.89" font-weight="700" text-anchor="middle" fill="#1A1A1A">본문이 결론을 말하지 않을 때만 크게 쓴 하단 결론</text>
 </svg>
 </div></figure></div>
 

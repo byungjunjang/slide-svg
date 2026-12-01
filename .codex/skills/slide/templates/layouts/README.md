@@ -127,7 +127,7 @@ produces them from one of two parametric sources, in priority order:
 | Global baseline | `_source/*.tpl.svg` | repo (stock jangpm geometry) | fallback when a theme has no `_shell_src/` |
 
 Both are parametric: colors are `{{TOKEN:colors.*}}` placeholders (resolved at
-render time), content placeholders (`{{TITLE}}`, `{{GOVERNING_MESSAGE}}`, …) are
+render time), content placeholders (`{{TITLE}}`, `{{CONCLUSION}}`, …) are
 left for the Executor. Keeping the composition as **source** (not a flattened
 SVG) means a token-only theme change re-propagates with a clean diff, and
 `_shell_src/` is preserved across re-runs like the hand-authored `DESIGN.md`.
@@ -192,8 +192,9 @@ Templates use `{{PLACEHOLDER}}` format to mark replaceable content:
 |-------------|---------|-----------------|
 | `{{PAGE_TITLE}}` | Page title | Content |
 | `{{CONTENT_AREA}}` | Content area placeholder | Content |
-| `{{PAGE_NUM}}` | Page number | Content, Ending |
-| `{{SOURCE}}` | Data source | Content footer |
+| `{{CONCLUSION}}` | Bottom conclusion, optional | Content |
+| `{{PAGE_NUM}}` | Page number — not in the default shells (anti-slop-theme Rule T6) | Only when the user asks |
+| `{{SOURCE}}` | Data source — not on the slide by default; sources go to the speaker notes | Only when the user asks |
 
 ### Table of Contents
 

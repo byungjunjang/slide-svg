@@ -157,12 +157,12 @@ The upstream type files assume HTML+CSS+Google Fonts; in slide-svg the same layo
 - **Optional / async / return edges** — `stroke-dasharray="4,4"` (or `8,4` for flow connectors).
 - **Background** — **drop** the diagram's own full-bleed `paper` rect and the dot-pattern; the diagram is a **region** inside the slide's content zone, sitting on the slide background. Arrow-label and node mask rects use the slide background fill (the active `bg`), not a diagram-local paper.
 - **Grid** — every coord / size / gap divisible by 4; radius 4–8 (matches `theme-active.json` `radius.xs/sm`).
-- **Canvas** — 1280×720 is permanently locked. The diagram occupies a region; the slide still carries its mandatory `.gm` governing-message line and its title/header per the layout pack.
+- **Canvas** — 1280×720 is permanently locked. The diagram occupies a region; the slide still carries its title bar per the layout pack.
 - **Accent** — the active theme accent on ≤ 2 focal elements (single-accent principle). No second hue, no gradient/glow on diagram nodes. Use `accent-soft` for the focal node's tint fill, `accent` for its stroke.
 - **Grouping** — wrap each node (box + mask + label + sublabel + tag) in a plain `<g id="…">` per shared-standards §4, so the export produces clean PowerPoint groups.
 
 ### Per-page self-audit (additions for diagram slides)
-Fold these into `executor.md` §"Per-Page Self-Audit": (a) node count ≤ the type's budget; (b) accent on ≤ 2 elements; (c) every arrow either a qualifying `<marker>` connector or a standalone polygon; (d) no `<style>`/`class`/`@font-face`/`rgba`/`<g opacity>`; (e) `.gm` line present.
+Fold these into `executor.md` §"Per-Page Self-Audit": (a) node count ≤ the type's budget; (b) accent on ≤ 2 elements; (c) every arrow either a qualifying `<marker>` connector or a standalone polygon; (d) no `<style>`/`class`/`@font-face`/`rgba`/`<g opacity>`; (e) title bar present.
 
 ---
 

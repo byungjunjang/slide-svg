@@ -65,6 +65,7 @@ Speaker notes from `notes/*.md` are embedded in each slide's notes pane automati
 - `--only native` — skip the SVG-embedded fallback (produces only the native PPTX)
 - `--only legacy` — produce only the SVG-embedded fallback (rarely needed)
 - `--no-embed-fonts` — skip font embedding (see Font Embedding below); use it only when the user asks for a deck without embedded fonts
+- `--gslides` — 10×5.625in page (Google Slides default) instead of 13.333×7.5in. The 1280×720 canvas and the layout stay as drawn; every length and font size is written at 0.75× (headline 32px → 18pt, body 15.2px → 8.55pt), the sizes a 13.333in slide gets when Google Slides imports it into a 10in deck. Use it for slides that go into a Google Slides deck — an insert request (`executor-steps-4-6.md` Step 4.0) or when the user asks
 
 **Do not** add other flags.
 
@@ -123,7 +124,7 @@ Before export, verify SVG rendering:
 # then open http://localhost:8000 in a browser
 ```
 
-Check: 1280×720 frame fits without overflow, `.gm` line is present on every content slide, monochrome + single accent rule holds.
+Check: 1280×720 frame fits without overflow, every content slide carries the title bar and no section label / `.gm` line / page number, monochrome + single accent rule holds.
 
 ---
 

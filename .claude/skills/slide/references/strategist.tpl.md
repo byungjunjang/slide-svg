@@ -44,13 +44,17 @@ The design_spec.md output **MUST** follow this template's structure exactly (Sec
 
 Provide specific page count recommendation based on source document content volume.
 
+**Insert request** (`강의안에 넣을`, `강의 덱에 넣을`, `끼워 넣을`, `한 장짜리`, `슬라이드 한 장` — `executor-steps-4-6.md` Step 4.0): body pages only — no cover, agenda or ending. One page unless the user names a count. Reports and proposals keep their cover and ending.
+
 ### c. Key Information Confirmation
 
 Confirm target audience, usage occasion, and core message; provide initial assessment based on document nature.
 
+**Model and product names are checked at build time.** AI model and product names change fast, and a name from the source or from memory may be out of date (`GPT-6` → `Sol` / `Astra`). Before writing a page that names one, check the current name — a web search, or ask the user — and use it.
+
 ### d. Style Objective — LOCKED ({{TOKEN:display_name}})
 
-**Always {{TOKEN:display_name}}**: {{TOKEN:description}} Voice: {{TOKEN:voice.tone}} ({{TOKEN:voice.pov}}, {{TOKEN:voice.register}}); `.gm` (governing message) line on every content slide.
+**Always {{TOKEN:display_name}}**: {{TOKEN:description}} Voice: {{TOKEN:voice.tone}} ({{TOKEN:voice.pov}}, {{TOKEN:voice.register}}); every content slide carries the title bar with a title that speaks to the audience — no section label, `.gm` line, page number or source line (anti-slop-theme Rule T6).
 
 Present this as a locked value. Do NOT offer alternative style objectives — the active theme is the single visual language under this skill.
 
@@ -204,7 +208,7 @@ When content outline pages involve **data visualization or infographic-style str
 
 ### Lead Type & Visual-Primary Assignment (Non-blocking — Strategist proposes, Executor disposes)
 
-**The visual-evidence principle of this skill: the governing message is the claim; the dominant visual is its evidence.** For each content-outline page, propose a `lead_type` — the *dominant evidence primitive* that should carry the page — and record it in §IX alongside the visualization type. This is a **suggestion**, not a mandate.
+**The visual-evidence principle of this skill: the title is the claim; the dominant visual is its evidence.** For each content-outline page, propose a `lead_type` — the *dominant evidence primitive* that should carry the page — and record it in §IX alongside the visualization type. This is a **suggestion**, not a mandate.
 
 **`lead_type` values:**
 
@@ -265,7 +269,8 @@ The active theme `{{TOKEN:name}}` enforces the visual language; the Strategist's
 
 - **Content Outline** — deconstruct the source document, define the core message of each page, decide visualization vs. text block per page based on the data shape (trends → chart, precise values → table, list → bulleted body, single-takeaway → hero).
 - **Design Spec** — record the active-theme tokens already locked above (color, type, icon, layout) plus per-page layout choice and visualization references; this is a *transcript* of decisions, not new style invention.
-- **Speaker Notes** — match the theme's voice (`{{TOKEN:voice.tone}}`, `{{TOKEN:voice.pov}}`, `{{TOKEN:voice.register}}`); conclusion-first when the deck is analytical, narrative-first when it's instructional.
+- **Speaker Notes** — match the theme's voice (`{{TOKEN:voice.tone}}`, `{{TOKEN:voice.pov}}`, `{{TOKEN:voice.register}}`); conclusion-first when the deck is analytical, narrative-first when it's instructional. Sources go here, not on the slide (`executor.md` §6).
+- **Page titles** — every content page title speaks to the audience: a question (`~하려면?`), a recommendation (`~를 추천합니다`), a topic and tip (`~의 핵심 : ~`) or a plain 합니다체 statement — not a bare `~한다` sentence (anti-slop-theme Rule T6). Write §IX titles in that form.
 
 ### 4.2 Outline Output Specification (Must include 11 chapters)
 
@@ -279,7 +284,7 @@ The active theme `{{TOKEN:name}}` enforces the visual language; the Strategist's
 | VI. Icon Usage Spec | Source description, placeholder syntax, recommended icon list |
 | VII. Visualization Reference List | Visualization type, reference template path, used-in pages, purpose |
 | VIII. Image Resource List | Filename, dimensions, ratio, purpose, status, generation description |
-| IX. Content Outline | Grouped by chapter; each page includes layout, title, content points, visualization type (if applicable) |
+| IX. Content Outline | Grouped by chapter; each page includes layout, title (audience-facing), content points (≤ 250 characters on the page), visualization type (if applicable) |
 | X. Speaker Notes Requirements | File naming rules, content structure description |
 | XI. Technical Constraints Reminder | SVG generation rules, PPT compatibility rules |
 

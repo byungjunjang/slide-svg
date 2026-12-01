@@ -35,7 +35,7 @@
 | `--surface-alt` | `#F5F5F4` | Subtle grouped background |
 | `--text` | `#1A1A1A` | Main text (never pure `#000`) |
 | `--text-secondary` | `#6B7280` | Secondary text |
-| `--text-tertiary` | `#9CA3AF` | Captions, page numbers |
+| `--text-tertiary` | `#9CA3AF` | Captions |
 | `--accent` | `#4633E3` | Primary accent |
 | `--accent-soft` | `#E8E5FC` | Accent-tinted background / highlight column |
 | `--accent-ink` | `#2E1FB3` | Accent pressed / darker variant |
@@ -73,7 +73,7 @@ Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif
 | Title | 18.4 | 600 | 1.3 | 0.0 | Card titles, subtitles |
 | Body | 15.2 | 400 | 1.6 | 0.0 | Body text |
 | Caption | 12.8 | 500 | 1.4 | 0.0 | Labels, annotations |
-| Label | 12.8 | 600 | 1.4 | 0.64 | Uppercase taxonomy labels (eyebrow) |
+| Label | 12.8 | 600 | 1.4 | 0.64 | Uppercase taxonomy labels inside the body (never a section label above or below the title) |
 
 ## Spacing System
 
@@ -94,7 +94,7 @@ Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif
 | `--space-16` | 64 |
 
 Key spacing values:
-- Slide padding: `var(--space-14)` (bottom padding `var(--space-16)` to reserve GM space)
+- Slide padding: `var(--space-14)` (bottom padding `var(--space-16)` to reserve room for a bottom conclusion)
 - Card padding: `var(--card-padding)` = `var(--space-6)`
 - Card gap: `var(--card-gap)` = `var(--space-6)`
 
@@ -127,19 +127,18 @@ Key spacing values:
 
 ## Voice
 
-- **Tone:** editorial, analytical, declarative
-- **Point of view:** third-person institutional
+- **Tone:** editorial, analytical, audience-facing
+- **Point of view:** presenter to the audience (합니다체, no direct address)
 - **Register:** Korean lecture / report
 - **Forbidden phrases:** "여러분", "우리는", "함께해요"
-- **GM line hint:** One declarative sentence stating the so-what / takeaway. Never a restatement of the page title. Korean-first, ≤30 chars ideal.
+- **Bottom-conclusion hint:** Optional bottom conclusion: one or two sentences stating the so-what / takeaway, written large. Never a restatement of the page title. Korean-first.
 
 ## Slide Layout
 
 - Title/section/closing slides: add `.slide-centered` class for `justify-content: center`
 - Content slides: title (`<h2 class="headline">`) stays at top, body content wrapped in `<div class="slide-body">` which fills remaining space from the top
 - **CRITICAL: Content slides MUST use `<div class="slide-body">` wrapper** — NOT `<div class="flex-col gap-6">`. The `.slide-body` class has `flex: 1; justify-content: flex-start; padding-top: var(--space-4);` which places content immediately below the headline, maximizing fill rate.
-- Structure for content slides: `<section> → <h2 class="headline"> + <div class="slide-body"> (content fills from top) + <div class="gm"> (absolutely positioned bottom)`
-- GM is absolutely positioned at the bottom; do NOT add `position: relative` to section (Reveal.js's own positioning serves as context)
+- Structure for content slides: `<section> → <h2 class="headline"> + <div class="slide-body"> (content fills from top)`, plus an optional `<div class="insight-bar">` bottom conclusion — no `.gm` line, no page number (anti-slop-theme Rule T6)
 - Must add `.reveal .slides > section.present { display: flex !important; }` to override Reveal.js's `display: block`
 - `.accent-badge` uses `padding: var(--space-2) var(--space-4)` and `font-size: var(--fs-body)` — NOT caption size
 - `.display` class is reserved for title slides, section dividers, and closing slides only

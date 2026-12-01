@@ -203,10 +203,13 @@ def _area(box) -> float:
 # ============================================================
 
 # Slide safe area: left/right padding --space-14 (56px, design-system §spacing),
-# top 40px, bottom 680px (the band below is reserved for the .gm line).
+# top 40px, bottom 680px (the band below holds the bottom conclusion).
 SAFE_AREA = (56, 40, 1224, 680)
-# GM line anchor band (matches verify_deck.GM_Y_RANGE) — exempt from safe-area.
-_GM_Y_RANGE = (655, 705)
+# Bottom-conclusion anchor band (matches verify_deck.FOOTER_Y_RANGE) — exempt from safe-area.
+_FOOTER_Y_RANGE = (655, 705)
+# Title zone (marks ending above y=140): the accent bar (x=52) and a number pill
+# the user asked for (y=28) sit where the presenter's master deck puts them.
+_TITLE_ZONE = (48, 24, 140)  # min x, min y, max bottom
 # Overlap is flagged only past this share of the smaller box — adjacent
 # label/value pairs commonly touch by a few px without being a defect.
 TEXT_OVERLAP_MIN_SHARE = 0.20
@@ -350,14 +353,20 @@ def _is_bleed_band(box) -> bool:
 
 def safe_area_violations(content: str) -> list:
     """Foreground marks escaping the slide safe area (x<56 / x>1224 / y<40 /
-    y>680). Backgrounds, bleed bands, full-bleed images, and the GM line are
-    exempt; text is judged by its estimated visual box."""
+    y>680). Backgrounds, bleed bands, full-bleed images, and the bottom conclusion are
+    exempt; the title zone is judged against x 48 / y 24; text is judged by its
+    estimated visual box."""
     x_min, y_min, x_max, y_max = SAFE_AREA
     hits = []
 
+    def in_title_zone(x, y, w, h):
+        return y + h <= _TITLE_ZONE[2] and x >= _TITLE_ZONE[0] and y >= _TITLE_ZONE[1] and x + w <= x_max
+
     for ((bx, by, w, h), anchor_y, anchor, _fs, text, _pos) in _text_boxes_with_meta(content):
-        if anchor_y >= _GM_Y_RANGE[0]:
-            # Footer band: the GM line plus page numbers / footer captions
+        if in_title_zone(bx, by, w, h):
+            continue
+        if anchor_y >= _FOOTER_Y_RANGE[0]:
+            # Footer band: the bottom conclusion (or a page number the user asked for)
             # legitimately sit below the content area — x-only judgement.
             if bx < x_min or bx + w > x_max + 2:  # +2: page numbers end at 1224
                 hits.append(f'text "{text[:24]}" '
@@ -371,8 +380,10 @@ def safe_area_violations(content: str) -> list:
         if _is_background(box) or _is_bleed_band(box):
             continue
         x, y, w, h = box
+        if in_title_zone(x, y, w, h):
+            continue
         if w >= 1000 and y >= 600 and x >= x_min and x + w <= x_max:
-            continue  # deliberate full-content-width footer band behind the GM
+            continue  # deliberate full-content-width footer band behind the conclusion
         if x < x_min or x + w > x_max or y < y_min or y + h > y_max:
             hits.append(f"rect ({x:.0f},{y:.0f},{w:.0f}×{h:.0f})")
 
@@ -661,33 +672,29 @@ def term_variants(pages: dict) -> list:
 
 # ============================================================
 # Deck chrome drift (WARN-level, directory checks only)
-# Body pages share one headline and .gm form. A page authored apart from the
+# Body pages share one title bar and headline. A page authored apart from the
 # rest (a parallel fork) can drift to another frame; the deck's majority is the
 # reference, so nothing here is tied to one theme's coordinates.
 # ============================================================
 
 _HEADER_MAX_Y = 160  # headline band: baselines above the content area (y = 160)
+_CONCLUSION_MIN_Y = 640  # a two-line bottom conclusion starts at y=650
 
 
-def _gm_element(content: str):
-    """`(attrs, inner)` of the centered .gm line in the footer band, or None."""
-    for m in _TEXT_ELEM_RE.finditer(content):
-        attrs = m.group(1)
-        y = _attr_num(attrs, "y")
-        if ('text-anchor="middle"' in attrs and y is not None
-                and _GM_Y_RANGE[0] <= y <= _GM_Y_RANGE[1]):
-            return attrs, m.group(2)
+def _conclusion_text(content: str) -> str:
+    """The bottom conclusion: centered lines at y >= 640, top to bottom."""
+    lines = sorted((y, text) for (_x, y, _fs, _fw, anchor, text, _r, _p)
+                   in parse_text_elements(content)
+                   if anchor == "middle" and y >= _CONCLUSION_MIN_Y)
+    return " ".join(re.sub(r"\s+", " ", text).strip() for _y, text in lines)
+
+
+def _title_bar(content: str):
+    """`(x, y, w, h)` of the accent bar before the headline, or None."""
+    for (x, y, w, h) in parse_boxes(content, "rect"):
+        if w <= 16 and 24 <= h <= 64 and y + h <= _HEADER_MAX_Y:
+            return (round(x), round(y), round(w), round(h))
     return None
-
-
-def _gm_line(content: str):
-    """`(y, font_size, fill)` of the .gm line, or None."""
-    found = _gm_element(content)
-    if found is None:
-        return None
-    attrs = found[0]
-    return (round(_attr_num(attrs, "y")), _font_attrs(attrs, 16.0, "400")[0],
-            (_attr_str(attrs, "fill") or "").upper())
 
 
 def _headline(content: str):
@@ -700,15 +707,15 @@ def _headline(content: str):
 
 
 def chrome_drift(pages: dict) -> list:
-    """Body pages (those with a .gm line) whose headline or .gm form differs
-    from the deck's majority. `pages` maps a page label to its SVG content.
+    """Body pages (those with a title bar) whose headline or bar differs from
+    the deck's majority. `pages` maps a page label to its SVG content.
     Needs 3+ body pages and a form shared by 2+ of them."""
-    body = {page: {"title": _headline(c), ".gm": _gm_line(c)}
-            for page, c in pages.items() if _gm_line(c) is not None}
+    body = {page: {"title": _headline(c), "bar": _title_bar(c)}
+            for page, c in pages.items() if _title_bar(c) is not None}
     if len(body) < 3:
         return []
     out = []
-    for part in ("title", ".gm"):
+    for part in ("title", "bar"):
         counts = Counter(f[part] for f in body.values() if f[part] is not None)
         if not counts:
             continue
@@ -724,7 +731,7 @@ def chrome_drift(pages: dict) -> list:
 
 
 # ============================================================
-# Deck outline (review aid): one `NN | title | .gm` line per page
+# Deck outline (review aid): one `NN | title | conclusion` line per page
 # ============================================================
 
 _LETTER_RE = re.compile(r"[A-Za-z가-힣]")
@@ -741,13 +748,9 @@ def _title_text(content: str) -> str:
 
 
 def deck_outline(pages: dict) -> list:
-    """`NN | title | .gm` per page, in page order (`pages`: label -> SVG content)."""
-    out = []
-    for page, content in sorted(pages.items()):
-        found = _gm_element(content)
-        gm = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", found[1])).strip() if found else "—"
-        out.append(f"{page} | {_title_text(content)} | {gm}")
-    return out
+    """`NN | title | conclusion` per page, in page order (`pages`: label -> SVG content)."""
+    return [f"{page} | {_title_text(content)} | {_conclusion_text(content) or '—'}"
+            for page, content in sorted(pages.items())]
 
 
 def _bbox_of_points(points: list):
@@ -1352,7 +1355,7 @@ class SVGQualityChecker:
 
     def _check_safe_area(self, content: str, result: Dict):
         """WARN: foreground content escaping the slide safe area
-        (x 56–1224 / y 40–680; GM line and bleed bands exempt)."""
+        (x 56–1224 / y 40–680; bottom conclusion and bleed bands exempt)."""
         hits = safe_area_violations(content)
         if hits:
             shown = "; ".join(hits[:3])
@@ -1580,7 +1583,7 @@ def main() -> None:
         print("  --strict-theme   promote off-theme hex colors to errors (deck gate);")
         print(f"                   whitelist exceptions in <project>/{COLOR_ALLOW_FILENAME}")
         print("  --all-warnings   list every warning per file (default shows the first 2)")
-        print("  --outline        print 'NN | title | .gm' per page instead of checking")
+        print("  --outline        print 'NN | title | conclusion' per page instead of checking")
         print("\nExamples:")
         print("  python3 scripts/svg_quality_checker.py examples/project/svg_output/slide_01.svg")
         print("  python3 scripts/svg_quality_checker.py examples/project/svg_output")

@@ -6,7 +6,7 @@
 
 ## 개요
 
-`ppt-master`의 네이티브 DrawingML SVG→PPTX 파이프라인 위에 **활성 테마 디자인 시스템**을 단일 시각언어로 락하는 한국어 강의 슬라이드 생성기. 1280×720, 편집 가능한 네이티브 도형, 모든 콘텐츠 슬라이드 하단에 `.gm` (governing message) 라인. 활성 테마는 `references/theme-active.json`(렌더 작업 사본)이 결정하며, 검증된 테마들은 **프리셋 카탈로그**(`.claude/skills/slide/assets/design-systems/<preset>/theme.json` + `active.json` 포인터)에 보관된다 — `/theme-init`로 새 테마를 굽고, 카탈로그에 있는 테마는 `init_theme.py --activate <preset>`으로 수 초 만에 전환(전역 참조 문서 결정적 재렌더, LLM 불필요). 기본 테마는 **Jangpm** (모노크롬 + 단일 `#4633E3` 인디고 액센트, Pretendard).
+`ppt-master`의 네이티브 DrawingML SVG→PPTX 파이프라인 위에 **활성 테마 디자인 시스템**을 단일 시각언어로 락하는 한국어 강의 슬라이드 생성기. 1280×720, 편집 가능한 네이티브 도형, 콘텐츠 슬라이드는 사용자의 Google Slides 마스터 덱 양식(제목 앞 세로 막대 + 청중을 향한 제목). 활성 테마는 `references/theme-active.json`(렌더 작업 사본)이 결정하며, 검증된 테마들은 **프리셋 카탈로그**(`.claude/skills/slide/assets/design-systems/<preset>/theme.json` + `active.json` 포인터)에 보관된다 — `/theme-init`로 새 테마를 굽고, 카탈로그에 있는 테마는 `init_theme.py --activate <preset>`으로 수 초 만에 전환(전역 참조 문서 결정적 재렌더, LLM 불필요). 기본 테마는 **Jangpm** (모노크롬 + 단일 `#4633E3` 인디고 액센트, Pretendard).
 
 **듀얼 모드 (Claude Code · claude.ai)**: 외부 MCP 서버, 브라우저 바이너리, 다른 스킬 폴더 참조 없음. 핵심 PPTX 빌드(`finalize_svg.py` + `svg_to_pptx.py`)는 100% 순수 Python (`python-pptx` + 자체 DrawingML XML 라이터). 시스템 바이너리(`cairo`, `pandoc`)는 모두 선택적이며 없으면 svglib + reportlab 경로로 자동 폴백.
 
@@ -21,7 +21,7 @@
 
 - **1280×720 전용** — 다른 캔버스 포맷 지원 안 함. 테마 교체로도 바꿀 수 없음
 - **단일 액센트 원칙** — 활성 테마의 `colors.accent` 하나만 사용, 멀티 휴 / 그라디언트 / 글로우 / 레인보우 금지 (현재 테마 기본값: `#4633E3`)
-- **모든 콘텐츠 슬라이드 하단에 `.gm` (governing message) 한 줄** — 편집적 "so-what", 타이틀 재진술 아님. 테마별 voice 규정은 `anti-slop-theme.md` 참고
+- **콘텐츠 슬라이드 머리는 마스터 덱 양식** — 제목 앞 세로 막대 + 청중을 향한 제목(질문형 `~하려면?`·권유형 `~를 추천합니다`·주제·요령형 `~의 핵심 : ~`). 크게 쓴 하단 결론은 본문이 결론을 말하지 않을 때만 둔다. 번호 알약(`01. 최적 모델`)·구획 라벨(eyebrow)·`.gm` 줄·쪽 번호·하단 출처 줄은 넣지 않는다(번호 알약은 사용자가 필요할 때 따로 넣고, 출처는 발표자 노트로 간다. 사용자가 요청하면 넣는다). 장당 250자 이하(공백 제외). 상세: `anti-slop-theme.md` Rule T6, `executor.md` §6
 - **이모지 금지** — 아이콘은 활성 테마 `assets.icon-pack-default`의 2px 라인아트만 (현재: `tabler-outline`)
 - **네이티브 SVG→PPTX 파이프라인** — 이미지 플래튼 금지, 편집 가능한 도형 유지
 - **직렬 실행** — strategist → [image_generator] → executor → post-processing → export. 교차 병합 금지
@@ -49,7 +49,7 @@
 체계: /slide-plan → 사용자 검토 → /slide      (10장 이상 · 소스 파일 · 품질 키워드 · 강의/임원 보고서/세일즈 데크)
 ```
 
-`/slide`는 두 패턴 모두 자동 처리. `slide_plan.json`이 `output/<project>/`에 있으면 plan-consuming, 없으면 Standalone. plan이 없어도 **슬라이드 10장 이상, 소스 파일 제공, 품질 키워드(`철저`·`체계`·`완성도`·`thorough` 등), 강의/임원 보고서/세일즈 데크** 중 하나면 `/slide-plan`을 먼저 자동 실행한다. 우회 키워드(`간단히`, `빠르게`, `quick`, `simple로`, `plan 없이`)만 이를 건너뛴다 (SSOT: `executor-steps-4-6.md` Step 4.0). 사용자 검토는 기본 auto-proceed — stop 키워드로 중단. Step 4 확인(테마 락·8개 확인)은 요청에 `알아서`·`확인 없이`·`묻지 말고`가 있으면 추천값으로 넘어가고 `auto (<트리거>)` 기록만 남긴다.
+`/slide`는 두 패턴 모두 자동 처리. `slide_plan.json`이 `output/<project>/`에 있으면 plan-consuming, 없으면 Standalone. plan이 없어도 **슬라이드 10장 이상, 소스 파일 제공, 품질 키워드(`철저`·`체계`·`완성도`·`thorough` 등), 강의/임원 보고서/세일즈 데크** 중 하나면 `/slide-plan`을 먼저 자동 실행한다. 우회 키워드(`간단히`, `빠르게`, `quick`, `simple로`, `plan 없이`)만 이를 건너뛴다 (SSOT: `executor-steps-4-6.md` Step 4.0). **강의안 삽입 요청**(`강의안에 넣을`·`끼워 넣을`·`한 장짜리` 등)은 표지·목차·마무리 없이 본문 쪽만(기본 한 장) 만들고 `--gslides` 로 내보낸다. 강의 데크 트리거는 삽입 요청에 걸리지 않는다. 보고서·제안서 덱은 표지·마무리를 그대로 둔다. 사용자 검토는 기본 auto-proceed — stop 키워드로 중단. Step 4 확인(테마 락·8개 확인)은 요청에 `알아서`·`확인 없이`·`묻지 말고`가 있으면 추천값으로 넘어가고 `auto (<트리거>)` 기록만 남긴다.
 
 ## 디렉터리
 
@@ -93,7 +93,7 @@
 1. **`cp` 금지** — `finalize_svg.py` 대신 파일 복사로 끝내지 말 것. 흰 전체 바탕 rect 제거 / 아이콘 임베드 / 이미지 크롭 / 텍스트 플래튼 / 둥근사각형 변환을 건너뛴다.
 2. **단일 블록 금지** — `total_md_split.py`, `finalize_svg.py`, `svg_to_pptx.py` 세 스크립트는 **각각 별도의 bash 호출**로 순차 실행. 한 블록에 묶지 말 것.
 3. **`-s final` 필수** — `svg_to_pptx.py <project> -s final`. `svg_output/`에서 직접 export 하면 후처리를 건너뛴다.
-4. **추가 플래그 금지** — 문서에 없는 `--only` 등 추가 플래그는 쓰지 말 것 (예외: 명시된 `--only native` / `--only legacy`, 사용자가 글꼴 내장을 끄라고 할 때 `--no-embed-fonts`).
+4. **추가 플래그 금지** — 문서에 없는 `--only` 등 추가 플래그는 쓰지 말 것 (예외: 명시된 `--only native` / `--only legacy`, Google Slides 덱에 넣을 슬라이드의 `--gslides`, 사용자가 글꼴 내장을 끄라고 할 때 `--no-embed-fonts`).
 
 ## 자주 쓰는 명령
 
@@ -113,6 +113,7 @@
 .claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/total_md_split.py <project_path>
 .claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/finalize_svg.py <project_path>
 .claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/svg_to_pptx.py <project_path> -s final
+#    Google Slides 덱에 넣을 슬라이드(강의안 삽입): 끝에 --gslides — 10×5.625in 페이지, 캔버스는 그대로
 
 # 5. 로컬 프리뷰
 .claude/skills/slide/scripts/_py.sh -m http.server -d <project_path>/svg_final 8000

@@ -15,9 +15,20 @@ from .drawingml_context import ConvertContext
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK_NS = 'http://www.w3.org/1999/xlink'
 
-EMU_PER_PX = 9525  # 1 SVG px = 9525 EMU (96 DPI)
+EMU_PER_PX = 9525  # 1 SVG px = 9525 EMU (96 DPI: 1280px = 13.333in)
 FONT_PX_TO_HUNDREDTHS_PT = 75  # 1px = 0.75pt -> 75 hundredths-of-a-point
+PAGE_SCALE = 1.0  # set_page_scale(0.75): 1280px = 10in, the Google Slides page
 ANGLE_UNIT = 60000  # DrawingML angle: 60000ths of a degree
+
+
+def set_page_scale(scale: float) -> None:
+    """Write every length and font size at `scale` × its 96-DPI value; 0.75 puts
+    the 1280×720 canvas on a 10×5.625in (Google Slides) page. The layout stays
+    as drawn. Call before converting."""
+    global PAGE_SCALE, EMU_PER_PX, FONT_PX_TO_HUNDREDTHS_PT
+    PAGE_SCALE = scale
+    EMU_PER_PX = 9525 * scale
+    FONT_PX_TO_HUNDREDTHS_PT = 75 * scale
 
 # SVG attributes inheritable from parent <g>
 INHERITABLE_ATTRS = [

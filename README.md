@@ -134,7 +134,7 @@ Claude는 자동으로 다음 단계를 직렬로 실행합니다 (`/slide` SKIL
 
 1. **소스 자료 수집** — PDF / DOCX / URL / Markdown / 프롬프트 브리프를 먹여 `total.md` 한 권으로 통합
 2. **프로젝트 초기화** — `output/<주제>/` 워크스페이스 생성, 활성 테마 자산 동기화
-3. **Strategist (Eight Confirmations)** — 슬라이드 수, 패턴 배치, 톤 시퀀스, governing message 결정
+3. **Strategist (Eight Confirmations)** — 슬라이드 수, 패턴 배치, 톤 시퀀스, 청중을 향한 제목 결정
 4. **(선택) Image Generator** — 표지·인포그래픽용 AI 이미지 생성. Claude Code는 `/codex-image`, Codex는 기본 `imagegen` / `image_gen`을 사용합니다 — 셋업은 위 "4단계" 참조.
 5. **Executor** — 1280×720 SVG 페이지 N개 작성 + 스피커 노트 작성
 6. **후처리** — `total_md_split.py` → `finalize_svg.py` (아이콘 임베드, 둥근사각형 변환, 텍스트 플래튼)

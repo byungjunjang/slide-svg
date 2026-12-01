@@ -163,8 +163,8 @@ Use clear placeholder markers for replaceable content:
 | `{{KEY_MESSAGE}}` | Key takeaway | Content page (consulting style) |
 | `{{CONTENT_AREA}}` | Content area | Content page |
 | `{{SECTION_NAME}}` | Section name | Content page footer |
-| `{{SOURCE}}` | Data source | Content page footer |
-| `{{PAGE_NUM}}` | Page number | Content page, ending page |
+| `{{SOURCE}}` | Data source — not on the slide by default (speaker notes) | Only when the user asks |
+| `{{PAGE_NUM}}` | Page number — not in the default shells | Only when the user asks |
 | `{{THANK_YOU}}` | Thank-you message | Ending page |
 | `{{ENDING_SUBTITLE}}` | Ending subtitle | Ending page |
 | `{{CLOSING_MESSAGE}}` | Closing message | Ending page |

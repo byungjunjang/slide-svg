@@ -41,7 +41,7 @@ This preset is monochrome + single accent. The ONLY hex values that may appear i
 | `--surface-alt` | `{{TOKEN:colors.surface-alt}}` | grouped row / nested card |
 | `--text` | `{{TOKEN:colors.text}}` | primary text |
 | `--text-secondary` | `{{TOKEN:colors.text-secondary}}` | secondary text |
-| `--text-tertiary` | `{{TOKEN:colors.text-tertiary}}` | captions, page numbers |
+| `--text-tertiary` | `{{TOKEN:colors.text-tertiary}}` | captions |
 | `--border` | `{{TOKEN:colors.border}}` | default divider |
 | `--border-strong` | `{{TOKEN:colors.border-strong}}` | emphasis divider |
 | `--accent` | `{{TOKEN:colors.accent}}` | sole brand pointer |
@@ -91,7 +91,7 @@ Every `<text>` element in generated SVG uses this exact chain.
 | Title | {{TOKEN:typography.title.size}} | {{TOKEN:typography.title.weight}} | {{TOKEN:typography.title.line-height}} | {{TOKEN:typography.title.letter-spacing}} | card title, subtitle |
 | Body | {{TOKEN:typography.body.size}} | {{TOKEN:typography.body.weight}} | {{TOKEN:typography.body.line-height}} | {{TOKEN:typography.body.letter-spacing}} | body text |
 | Caption | {{TOKEN:typography.caption.size}} | {{TOKEN:typography.caption.weight}} | {{TOKEN:typography.caption.line-height}} | {{TOKEN:typography.caption.letter-spacing}} | annotations |
-| Label | {{TOKEN:typography.label.size}} | {{TOKEN:typography.label.weight}} | {{TOKEN:typography.label.line-height}} | {{TOKEN:typography.label.letter-spacing}} | uppercase taxonomy (eyebrow) |
+| Label | {{TOKEN:typography.label.size}} | {{TOKEN:typography.label.weight}} | {{TOKEN:typography.label.line-height}} | {{TOKEN:typography.label.letter-spacing}} | uppercase taxonomy inside the body (eyebrow), never a section label by the title |
 
 ### 3.3 Hierarchy rules
 
@@ -222,8 +222,10 @@ This is the canonical vocabulary `slide-plan` writes into `recommended_layout_fa
      - 03_content  — CONTENT. MUST stay light: `bg`/`surface` background,
                      `text`/`text-secondary` ink, single `accent`. NEVER uses
                      `shell-bg` or `shell-spectrum` (validate_shells enforces).
-                     Document the header (eyebrow/title/accent rule), the free
-                     content region (x/y/w/h), and the mandatory GM line.
+                     Document the title bar (accent bar / title), the free
+                     content region (x/y/w/h), and the optional bottom
+                     conclusion. No number pill, section label, .gm line or
+                     page number.
      - 04_ending   — narrative. Closing band / CTA treatment.
 
    If the theme leaves `shell-bg` null (monochrome), ALL shells stay light and
@@ -234,14 +236,16 @@ This is the canonical vocabulary `slide-plan` writes into `recommended_layout_fa
 
 <!-- AGENT-FILL §6.1
    ASCII-diagram the page anatomy with y-coordinates and zone heights.
-   Identify: header zone (optional), title zone, body zone, GM line, footer.
+   Identify: title bar, body zone, bottom conclusion (optional).
    Note which zones differ between the narrative band shells and the content shell.
 -->
 
-### 6.2 Header zone
+### 6.2 Number pill — not by default
 
 <!-- AGENT-FILL §6.2
-   When to use, style, position. State explicitly if "optional".
+   State that the shell has no number pill (the presenter adds one when
+   needed) and that no section label (eyebrow) sits by the title. Give the
+   pill's style and position for when the user asks for one.
 -->
 
 ### 6.3 Title zone
@@ -258,22 +262,24 @@ This is the canonical vocabulary `slide-plan` writes into `recommended_layout_fa
    Vertical fill behavior.
 -->
 
-### 6.5 GM (governing message) line
+### 6.5 Bottom conclusion (optional)
 
 - **Voice:** {{TOKEN:voice.tone}}, {{TOKEN:voice.pov}}, {{TOKEN:voice.register}}
 - **Composition hint:** {{TOKEN:voice.gm_style_hint}}
 - **Forbidden phrases:** {{TOKEN:voice.forbidden_phrases|csv}}
 
 <!-- AGENT-FILL §6.5
-   Add: position (e.g., absolute bottom 24px), typography (size / color),
-   length policy ("≤ 30 chars ideal"), and the cardinal rule
-   (e.g., "Never a restatement of the page title.").
+   Add: when to use (only when the body does not state the takeaway),
+   position (e.g., centered y=680), typography (size / color), and the
+   cardinal rule (e.g., "Never a restatement of the page title.").
+   No .gm line on any page.
 -->
 
-### 6.6 Footer / page number
+### 6.6 Footer
 
 <!-- AGENT-FILL §6.6
-   Page number format and color, brand mark placement.
+   Brand mark placement. No page number (the presenter's master deck numbers
+   its pages) and no source line (sources go to the speaker notes).
 -->
 
 ---
@@ -282,7 +288,7 @@ This is the canonical vocabulary `slide-plan` writes into `recommended_layout_fa
 
 | `page_family` | Layout templates | Typical position | Required fields |
 |---|---|---|---|
-| `title` | `01_cover.svg` | slide 1 | <!-- AGENT-FILL: required content, GM presence --> |
+| `title` | `01_cover.svg` | slide 1 | <!-- AGENT-FILL: required content, title bar presence --> |
 | `body` | `03_content.svg` + family templates | slides 2 to N-1 | <!-- AGENT-FILL --> |
 | `chapter` | `02_chapter.svg` | between major divisions | <!-- AGENT-FILL --> |
 | `end` | `04_ending.svg` | slide N | <!-- AGENT-FILL --> |
@@ -401,7 +407,7 @@ These are the patterns `slide-plan` validator must reject. They duplicate / stre
      - Empty evidence_sources
      - Multi-hue chart palette
      - Multi-icon-pack mixing
-     - GM restating title
+     - Bottom conclusion restating title
      - Forbidden voice phrases
      - Text-only slide
      - Off-palette hex

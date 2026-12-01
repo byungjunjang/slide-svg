@@ -5,7 +5,7 @@ This repo is **dual-host**: Claude Code and Codex (cloud/web). Claude Code loads
 file makes Codex execute the same procedures instead of improvising.
 
 `CLAUDE.md` is the project SSOT for design constraints (1280×720, single accent
-from the active theme's `colors.accent`, `.gm` line on every content slide, no emoji, native DrawingML
+from the active theme's `colors.accent`, master-deck title bar on every content slide (no section label, `.gm` line, page number or source line), no emoji, native DrawingML
 pipeline). Read it. These rules add Codex-side enforcement on top.
 
 ## Skill source (generated mirror)
@@ -78,5 +78,5 @@ mode as a fresh full-pipeline build.
 
 ## Non-negotiables (mirror of CLAUDE.md)
 
-1280×720 only · single accent only · `.gm` on every content slide · no emoji ·
+1280×720 only · single accent only · title bar, no `.gm` / page number on content slides · no emoji ·
 native editable shapes (no image-flatten) · serial execution.

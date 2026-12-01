@@ -106,9 +106,19 @@ Semantic columns (growth vs. decline) may use `{{TOKEN:colors.positive}}` / `{{T
 
 ---
 
-## Rule T6: Voice & GM Tone Lock
+## Rule T6: Voice, Title & Page Chrome Lock
 
-**Forbidden phrases in GM and speaker notes:**
+**Content-slide titles speak to the audience.** Write each title in one of these forms, on one line (about 36 Korean characters at the headline size):
+- Question — `~하려면?` (`에이전트에게 일을 잘 시키려면?`)
+- Recommendation — `~를 추천합니다` · `~를 제안드립니다` · `~를 목표로 합니다`
+- Topic and tip — `~의 핵심 : ~` (`좋은 지시의 핵심 : 목표와 기준`)
+- Plain statement in 합니다체 — `만들 때는 큰 모델, 돌릴 때는 가벼운 모델을 씁니다`
+
+A bare declarative `~한다` sentence is not the default title form.
+
+**Page chrome (default for every deck):** every content slide carries the title bar (accent bar + title). A large bottom conclusion goes on a page only when the page needs a takeaway its body does not already state. There is no number pill (`01. 최적 모델` — the presenter adds one when needed), no section label (eyebrow — `06 · 운영 모델`, `HARNESS DESIGN · …`) above or below the title, no `.gm` line, no page number (the master deck numbers its pages) and no source line (sources go to the speaker notes). Add one of these only when the user asks for it.
+
+**Forbidden phrases in titles, bottom conclusions and speaker notes:**
 {{TOKEN:voice.forbidden_phrases|bulleted}}
 
 **Required tone:**
@@ -116,9 +126,9 @@ Semantic columns (growth vs. decline) may use `{{TOKEN:colors.positive}}` / `{{T
 - Point of view: {{TOKEN:voice.pov}}
 - Tone: {{TOKEN:voice.tone}}
 
-**GM composition hint:** {{TOKEN:voice.gm_style_hint}}
+**Bottom-conclusion hint:** {{TOKEN:voice.gm_style_hint}}
 
-**Why:** The GM line is the editorial contract between slide and audience. Tone drift is the fastest path to "AI-generated" smell; it's also the easiest to accidentally slip into via marketing-style filler.
+**Why:** These slides are pasted into the presenter's own master deck. The presenter rewrote declarative draft titles into ones that speak to the audience, and deleted section labels, `.gm` lines, page numbers and source lines on almost every pasted slide. Tone drift is also the fastest path to "AI-generated" smell; it is the easiest to slip into via marketing-style filler.
 
 ---
 

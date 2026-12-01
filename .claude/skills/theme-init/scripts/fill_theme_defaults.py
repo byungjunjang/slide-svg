@@ -96,7 +96,7 @@ SAFE_DEFAULTS: dict[str, Any] = {
                 "pov":  "third-person institutional",
                 "register": "report / lecture",
                 "forbidden_phrases": [],
-                "gm_style_hint": "One declarative sentence stating the so-what / takeaway."},
+                "gm_style_hint": "Optional bottom conclusion: one or two sentences stating the so-what / takeaway."},
     # v1.1 additive tokens (optional in the contract). chromatic + hairline
     # reproduce the stock behaviour, so an agent that omits them gets exactly
     # today's output.

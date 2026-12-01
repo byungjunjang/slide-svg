@@ -11,7 +11,7 @@
 
 ## 1. Visual Theme & Atmosphere
 
-- **Tone:** editorial, analytical, declarative. Korean lecture / report register.
+- **Tone:** editorial, analytical, audience-facing. Korean lecture / report register.
 - **Reference moodboard:** Notion / Linear / Vercel sensibility adapted to instructional content. Korean broadsheet typography density.
 - **Atmosphere:** generous whitespace, restrained color, clear typographic hierarchy. Reads as a *report*, not a *deck*.
 - **Anti-mood:** "colorful SaaS dashboard," "marketing keynote with rainbow gradients," "PowerPoint with clip art."
@@ -33,7 +33,7 @@ Jangpm is a **monochrome + single accent** system. The ONLY hex values that may 
 | `--surface-alt` | `#F5F5F4` | grouped row / nested card |
 | `--text` | `#1A1A1A` | primary text (never pure `#000`) |
 | `--text-secondary` | `#6B7280` | secondary text |
-| `--text-tertiary` | `#9CA3AF` | captions, page numbers |
+| `--text-tertiary` | `#9CA3AF` | captions |
 | `--border` | `#E5E7EB` | default divider |
 | `--border-strong` | `#D4D4D4` | emphasis divider |
 | `--accent` | `#4633E3` | sole brand pointer |
@@ -76,7 +76,7 @@ Every `<text>` element in generated SVG uses this exact chain. Truncated or subs
 | Title | 18.4 | 600 | 1.30 | 0 | card title, subtitle |
 | Body | 15.2 | 400 | 1.60 | 0 | body text (default density) |
 | Caption | 12.8 | 500 | 1.40 | 0 | annotations |
-| Label | 12.8 | 600 | 1.40 | 0.64 | uppercase taxonomy (eyebrow) |
+| Label | 12.8 | 600 | 1.40 | 0.64 | uppercase taxonomy inside the body (eyebrow), never a section label by the title |
 
 ### 3.3 Hierarchy rules
 
@@ -94,7 +94,7 @@ Every `<text>` element in generated SVG uses this exact chain. Truncated or subs
 
 ### 4.2 Slide-level
 
-- Slide outer padding: `--space-14` (56px); bottom padding `--space-16` (64px) reserves GM line space.
+- Slide outer padding: `--space-14` (56px); bottom padding `--space-16` (64px) reserves room for a bottom conclusion.
 - Card padding: `--space-6` (24px). Card gap: `--space-6` (24px).
 - Internal card stacking: 0.04–0.06" (~5–8px) gaps between icon → label → metric → context. Never leave > 0.3" (~24px) gap inside a card — empty bottom-half is the symptom.
 
@@ -332,26 +332,25 @@ ROW 2 LABEL    BODY TEXT
 
 ```
 ┌─────────────────────────────────────────────┐
-│ Header zone        (y: 56–96, h: ~40)       │  ← optional eyebrow / page label
-│                                             │
-│ Title              (y: 96–148, h: 52)       │  ← .headline (32/700) for content
+│ ▌Title             (y: 84–126)              │  ← accent bar + .headline (32/700)
 │                                             │     .display (56/800) for cover/section
-│ Body               (y: 168–656, h: 488)     │  ← .slide-body (flex:1, justify-start)
+│ Body               (y: 160–640, h: 480)     │  ← .slide-body (flex:1, justify-start)
 │                                             │
-│ GM line            (y: 672–696, h: 24)      │  ← .gm absolute-positioned bottom
+│ Bottom conclusion  (y: 680, optional)       │  ← 24.89/700 (14pt), centered
 └─────────────────────────────────────────────┘
-   Safe area: 1200×640 (40px outer margin)
+   Geometry = the presenter's Google Slides master deck (10×5.625in) × 4/3
 ```
 
-### 6.2 Header zone
+### 6.2 Number pill — not by default
 
-- **Optional.** Use only when an eyebrow label adds taxonomic clarity (e.g., chapter number, category tag).
-- Style: `.label` (12.8/600 uppercase, 0.64 tracking).
-- Position: aligned-left with body, 40px from top edge.
+- **Not in the shell.** The presenter adds a pill (`01. 최적 모델`) in the master deck when needed. Draw one only when the user asks.
+- Style when asked: accent rounded rect (x=50, y=28, h=34, rx=6; width = text width + 40), white 17.78px (10pt) / 700 text, centered.
+- No section label (eyebrow) above or below the title either.
 
 ### 6.3 Title zone
 
-- **Content slides** use `<h2 class="headline">` (32px). Keep ≤ 2 lines. **No line break in title.**
+- **Content slides**: accent bar (x=52, y=84, 14×42) + `<h2 class="headline">` (32px) at x=88, y=116. One line. **No line break in title.**
+- The title speaks to the audience: a question (`~하려면?`), a recommendation (`~를 추천합니다`), a topic and tip (`~의 핵심 : ~`) or a plain 합니다체 statement — not a bare `~한다` sentence.
 - **Cover / section / closing** use `.display` (56px) inside `.slide-centered` flex container.
 - Title never spans full slide width if it's < 1200px wide — leave breathing room on the right.
 
@@ -360,17 +359,16 @@ ROW 2 LABEL    BODY TEXT
 - **CRITICAL:** content slides must wrap body in `<div class="slide-body">` (`flex: 1; justify-content: flex-start; padding-top: var(--space-4)`). NOT `<div class="flex-col gap-6">`.
 - This places content immediately below headline and maximizes vertical fill.
 
-### 6.5 GM (governing message) line — non-negotiable
+### 6.5 Bottom conclusion — optional
 
-- **Every content slide** has a single-line `.gm` at absolute bottom (~24px from bottom edge).
-- Style: 15.2px / 700 / `--text-secondary`, centered at y=680 (the `03_content.svg` shell line), no decoration.
-- **Voice:** declarative third-person institutional. Korean-first. ≤ 30 chars ideal.
-- **Forbidden:** restating the page title. The GM is the editorial *so-what*, not a label.
+- Only on a page whose body does not already state its takeaway. No `.gm` line on any page.
+- Style: 24.89px (14pt) / 700 / `--text`, centered at y=680 (two lines: y=650 and y=682, body ends by y=616).
+- **Forbidden:** restating the page title. The conclusion is the *so-what*, not a label.
 - **Forbidden phrases:** 여러분, 우리는, 함께해요.
 
-### 6.6 Footer / page number
+### 6.6 Footer
 
-- Page number bottom-right (`--text-tertiary`, 12.8px, format: `01 / 12`).
+- No page number (the presenter's master deck numbers its pages) and no source line (sources go to the speaker notes).
 - Brand mark / logo bottom-left only on cover and closing.
 
 ---
@@ -381,10 +379,10 @@ Jangpm decks follow a 4-zone flow. `slide-plan` writes `page_family` to bind eac
 
 | `page_family` | Layout templates | Typical position | Required fields |
 |---|---|---|---|
-| `title` | `01_cover.svg` (`title` pattern) | slide 1 | hero text only, no GM |
-| `body` | `03_content.svg` + any `breakdown`/`compare`/`data`/`process`/`insight`/`visual` family | slides 2 to N-1 | title + body + GM |
-| `chapter` | `02_chapter.svg` (`section` pattern) | between major divisions | section number + chapter title, no GM |
-| `end` | `04_ending.svg` (`closing` pattern) | slide N | thank-you + contact, no GM |
+| `title` | `01_cover.svg` (`title` pattern) | slide 1 | hero text only |
+| `body` | `03_content.svg` + any `breakdown`/`compare`/`data`/`process`/`insight`/`visual` family | slides 2 to N-1 | title bar + body (+ bottom conclusion) |
+| `chapter` | `02_chapter.svg` (`section` pattern) | between major divisions | section number + chapter title |
+| `end` | `04_ending.svg` (`closing` pattern) | slide N | thank-you + contact |
 
 **Flow conventions:**
 - Title slide → optional agenda (1 slide) → body slides interleaved with chapter slides → closing.
@@ -497,8 +495,8 @@ These are the patterns `slide-plan` validator must reject. They duplicate / stre
 | A3 | Empty `evidence_sources` | array length 0 | reject; mark as `inference` if source-less is intentional |
 | A4 | Multi-hue chart palette | `chart_strategy` describes multi-hue need | reject; remap to opacity ladder or split into multiple charts |
 | A5 | Multi-icon-pack mixing | icon names across 2+ packs in same deck | reject; pick one pack |
-| A6 | GM restating title | GM text contains > 60% title tokens | reject; rewrite as so-what |
-| A7 | Forbidden voice phrases | GM / speaker notes contain 여러분 / 우리는 / 함께해요 | reject; rewrite |
+| A6 | Bottom conclusion restating title | conclusion text contains > 60% title tokens | reject; rewrite as so-what or delete |
+| A7 | Forbidden voice phrases | title / conclusion / speaker notes contain 여러분 / 우리는 / 함께해요 | reject; rewrite |
 | A8 | Text-only slide | `content_blocks[]` has no chart / table / diagram / icon-group / image | reject; require ≥ 1 visual block |
 | A9 | Equal-weight card grid | `breakdown` family with all cards same role / no accent card | warn; recommend differentiation |
 | A10 | 2-layer card | card has only icon + title (no body / caption / metric) | warn; recommend 3rd layer |

@@ -29,6 +29,8 @@ test -f <project_path>/slide_plan.json && echo "PLAN_EXISTS" || echo "NO_PLAN"
 3. User brief contains an **attitude/expectation keyword** — `계획` / `철저` / `상세` / `꼼꼼` / `체계` / `완벽` / `정성` / `신중` / `제대로` / `완성도` / `퀄리티` / `고품질` / `thorough` / `detailed` / `comprehensive` / `polished` / `careful` / `deep`
 4. The deck is a **lecture, executive report, or sales deck** (`강의` / `수업` / `임원 보고` / `경영진 보고` / `보고서` / `세일즈` / `제품 소개` / `lecture` / `executive` / `sales pitch`)
 
+**Insert request** — the user wants slides to put into a lecture deck they already have (`강의안에 넣을`, `강의 덱에 넣을`, `끼워 넣을`, `한 장짜리`, `슬라이드 한 장`): make body pages only — no cover, agenda or ending — one page unless the user names a count, and export with `--gslides` (Step 7.3). Trigger 4 does not fire for an insert request: it means a whole lecture deck. Triggers 1–3 still apply, and a plan then uses the insert arc (`slide-plan/SKILL.md` Step 3).
+
 When auto-triggered, announce in one line and invoke `/slide-plan` before resuming Step 4. Explicit bypass keywords (`simple로`, `plan 없이`, `빠르게`, `간단히`, `quick`) suppress the trigger and force Standalone (record the choice with `<project_path>/.standalone`). This list is the single SSOT for plan auto-entry; `CLAUDE.md`, `AGENTS.md`, `slide/SKILL.md`, and `slide-plan/SKILL.md` restate it.
 
 > **Why dual-mode?** Quick decks (< 10 slides, no source files, no quality keyword, not a lecture / executive / sales deck) work fine with Standalone. Systematic decks benefit from `/slide-plan` running first. `verify_deck.py` enforces the same 10-slide floor: a deck of ≥ 10 pages without `slide_plan.json` fails unless `.standalone` exists.
@@ -143,7 +145,7 @@ If any check fails, fix `design_spec.md` (Standalone) or roll back to `/slide-pl
 .claude/skills/slide/scripts/_py.sh .claude/skills/slide-plan/scripts/validate_plan.py <project_path>/slide_plan.json
 ```
 
-The B-* scripts (B-density, B-r2-simple, B-gm-simple, B-family-diversity-simple, B-plan-count, B-plan-fidelity) read `svg_output/`, so they run in the Step 6 deck sweep, not here.
+The B-* scripts (B-density, B-chrome, B-r2-simple, B-family-diversity-simple, B-plan-count, B-plan-fidelity) read `svg_output/`, so they run in the Step 6 deck sweep, not here.
 
 **✅ Checkpoint** — confirmation done, `design_spec.md` written, self-check above passed → auto-proceed to Image_Generator (if AI images are pending) or Executor.
 
@@ -224,10 +226,10 @@ Read references/executor.md
 - Generate SVG pages sequentially, one page at a time, in one continuous pass → `<project_path>/svg_output/` — or, when the user asked for it, by the parallel path below.
 
 **Parallel authoring (opt-in: only when the user's request asks for it — `병렬로`, `parallel` — your Agent tool offers `subagent_type: "fork"`, and the deck has 6+ pages)**: without that request, stay on the sequential path. A fork inherits this whole context — references, `slide_plan.json`, `design_spec.md`, the layout shells and the anchor pages you wrote — so the main-agent rule's context reason does not apply to it. Never hand a page to any other sub-agent type. Every fork carries this context. In the 2026-11-19 benchmark (12–16-page decks) the path cut page authoring by 42–54% but the whole run by only 15–19%, at about 1.4× the tokens, and forks that cannot see each other's pages placed a recurring block differently from page to page. Hosts without `fork` (Codex, claude.ai) use the sequential path even when asked.
-1. **Anchors (you, in order)**: write the cover and one representative body page — the first page that carries the standard headline, `.gm` line and page number. Run the page check on both and fix them as on the sequential path.
+1. **Anchors (you, in order)**: write the cover and one representative body page — the first page that carries the standard title bar. Run the page check on both and fix them as on the sequential path.
 2. **Fan-out**: start one fork per remaining page — all of them in one message, up to 16. A fork's time is its own page's thinking and writing, so starting them together shortens the fan-out to about the slowest page. Past 16 pages, start the next page whenever a fork reports; if your host returns only after every fork in the message has finished, send the rest as the next wave. If several pages share a recurring block (a name row, a legend), add its place to each fork prompt so the pages agree. Fork prompt (fill the brackets; keep it this short):
-   > Fork for page <NN> only. Write `svg_output/<NN>_<name>.svg` from `slide_plan.json` slide <NN> (plan mode) or `design_spec.md` §IX page <NN> (Standalone), with the anchor pages' chrome — headline position and size, `.gm` line, page number, footer — and grid. Compose this page's own visual from its plan entry (layout family, content blocks); do not copy an anchor's composition. Write the `.gm` as an editorial so-what in the anchors' voice. Follow every Step 6 rule you already hold. Then run `.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/svg_quality_checker.py <project_path>/svg_output/<file> --all-warnings` and fix every error and every safe-area / text-overlap / text-crossed-by-a-stroke WARN; then render the page once (`.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/render_page.py <project_path>/svg_output/<file>`), Read the PNG and fix visible defects. Change no other project file — no plan, spec, notes or other page (scratch files go outside the project); if the page needs a plan change, stop and report it. Reply with the file name and the checker summary.
-3. **Merge (you)**: when every page exists, run the deck sweep below — its `chrome:` lines flag a page that drifted from the anchors' headline or `.gm` form, its primitive-diversity line flags lazy repetition, and its B-* checks — and fix what they report. Finish yourself any page whose fork failed, stopped for a plan change, or left an error. Then write the speaker notes (Logic Construction Phase).
+   > Fork for page <NN> only. Write `svg_output/<NN>_<name>.svg` from `slide_plan.json` slide <NN> (plan mode) or `design_spec.md` §IX page <NN> (Standalone), with the anchor pages' chrome — the title bar, plus any chrome the user asked for — and grid. Nothing else: no number pill, section label, `.gm` line, page number or source line. Compose this page's own visual from its plan entry (layout family, content blocks); do not copy an anchor's composition. Write the title in the anchors' voice, speaking to the audience; add a bottom conclusion only if the page needs one. Follow every Step 6 rule you already hold. Then run `.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/svg_quality_checker.py <project_path>/svg_output/<file> --all-warnings` and fix every error and every safe-area / text-overlap / text-crossed-by-a-stroke WARN; then render the page once (`.claude/skills/slide/scripts/_py.sh .claude/skills/slide/scripts/render_page.py <project_path>/svg_output/<file>`), Read the PNG and fix visible defects. Change no other project file — no plan, spec, notes or other page (scratch files go outside the project); if the page needs a plan change, stop and report it. Reply with the file name and the checker summary.
+3. **Merge (you)**: when every page exists, run the deck sweep below — its `chrome:` lines flag a page that drifted from the anchors' headline or title bar, its primitive-diversity line flags lazy repetition, and its B-* checks — and fix what they report. Finish yourself any page whose fork failed, stopped for a plan change, or left an error. Then write the speaker notes (Logic Construction Phase).
 
 **Logic Construction Phase**:
 - Generate speaker notes → `<project_path>/notes/total.md` — after the deck sweep below, so the notes follow the polished page text.
@@ -238,7 +240,7 @@ ${SKILL_DIR}/scripts/_py.sh ${SKILL_DIR}/scripts/svg_quality_checker.py <project
 ```
 Fix every error, then settle every `[WARN] deck:` line. A `terms:` line names one term written several ways across pages — spacing (`DS부문` / `DS 부문`), source labels (`출처:` / `자료:`), or percentage-point notation (`%p` / `pp`): pick one form and apply it deck-wide.
 
-Then run the B-* checks (the Step 4.5 quality floor, measured on the SVGs). A page's role comes from `slide_plan.json` `page_family` (plan mode) or, without a plan, from a role word in its file name — `cover` / `chapter` / `section` / `ending` / `closing` / `appendix` or `표지` / `간지` / `챕터` / `섹션` / `마무리` / `엔딩` / `감사` / `부록` (`01_표지.svg`, `04_간지_시장_구조.svg`). Content pages need a `.gm` and the density floor; the others do not.
+Then run the B-* checks (the Step 4.5 quality floor, measured on the SVGs). A page's role comes from `slide_plan.json` `page_family` (plan mode) or, without a plan, from a role word in its file name — `cover` / `chapter` / `section` / `ending` / `closing` / `appendix` or `표지` / `간지` / `챕터` / `섹션` / `마무리` / `엔딩` / `감사` / `부록` (`01_표지.svg`, `04_간지_시장_구조.svg`). Content pages need the density floor and get the chrome and text check; the others do not.
 
 **B-density (both modes):**
 ```bash
@@ -254,7 +256,21 @@ PY
 
 A content page with fewer than 30 SVG elements fails. It counts elements, not lines, so markup style does not change the verdict. The count is a floor that flags a thin page, not a target. A FAIL means the page is missing its dominant visual or supporting context — add that block; do not split elements or pad markup to raise the count.
 
-**B-r2-simple + B-gm-simple + B-family-diversity-simple (Standalone mode hardening — plan 부재 시에도 활성):**
+**B-chrome (both modes):**
+```bash
+${SKILL_DIR}/scripts/_py.sh - "<project_path>" "${SKILL_DIR}/scripts" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[2])
+import verify_deck
+warnings = verify_deck.chrome_warnings(Path(sys.argv[1]).resolve())
+print("\n".join(warnings) or "B-chrome: PASS")
+PY
+```
+
+A `chrome:` line names a section label, `.gm`-style line or page number left on a content page — delete it unless the user asked for it. A `text:` line names a content page over 250 characters (spaces excluded) — cut it to the core.
+
+**B-r2-simple + B-family-diversity-simple (Standalone mode hardening — plan 부재 시에도 활성):**
 ```bash
 ${SKILL_DIR}/scripts/_py.sh - "<project_path>" "${SKILL_DIR}/scripts" <<'PY'
 import re,glob,json,sys
@@ -265,7 +281,6 @@ project = Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
 plan_files = list(project.glob('slide_plan.json'))
 if plan_files:
     print('B-r2-simple: SKIP (plan-mode 활성)')
-    print('B-gm-simple: SKIP (plan-mode 활성)')
     print('B-family-diversity-simple: SKIP (plan-mode 활성)')
 else:
     svgs = sorted(project.glob('svg_output/*.svg'))
@@ -279,10 +294,6 @@ else:
         if has_visual and not has_takeaway:
             r2_fails.append(f'{f.name}: visual but no takeaway text (≥30 chars)')
     print('B-r2-simple FAIL:', r2_fails) if r2_fails else print('B-r2-simple: PASS')
-    # B-gm-simple: 콘텐츠 SVG (표지·간지·마무리 제외)에 governing message 줄 존재 — verify_deck 과 같은 판정
-    gm_fails = [f'{f.name}: missing .gm line' for f in svgs if verify_deck.is_content_slide(f)
-                and not verify_deck.svg_has_gm(f.read_text(encoding='utf-8'))]
-    print('B-gm-simple FAIL:', gm_fails) if gm_fails else print('B-gm-simple: PASS')
     # B-family-diversity-simple: ≥6 SVG 데크는 distinct filename slug ≥ 3
     if len(svgs) >= 6:
         slugs = set()
@@ -350,13 +361,13 @@ warnings = verify_deck.figure_warnings(Path(sys.argv[1]).resolve())
 print("\n".join(warnings) or "B-figures: PASS")
 PY
 ```
-Fix each line: add the missing figure to the plan (kind + basis) or drop the number; add the missing `계산` / `전망` / `가정` / `보강` tag or note; replace an internal path or plan id with a readable source. Years, dates, counters (`4분기`, `3단계`), identifiers (`HBM4`, `1Q25`), axis ticks and the page number are not figures.
+Fix each line: add the missing figure to the plan (kind + basis) or drop the number; add the missing `계산` / `전망` / `가정` / `보강` tag next to the number; replace an internal path or plan id with a readable source in the speaker notes. Years, dates, counters (`4분기`, `3단계`), identifiers (`HBM4`, `1Q25`), axis ticks and the page number are not figures.
 
-Then read the deck's message line — one `NN | title | .gm` row per page:
+Then read the deck's message line — one `NN | title | conclusion` row per page:
 ```bash
 ${SKILL_DIR}/scripts/_py.sh ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path>/svg_output --outline
 ```
-Read it once as the audience would and fix, one row per issue: two pages making the same point, a missing link between neighbours, an order that breaks the argument, a `.gm` that restates its title.
+Read it once as the audience would and fix, one row per issue: two pages making the same point, a missing link between neighbours, an order that breaks the argument, a bottom conclusion that restates its title.
 
 Last, polish the copy with the number guard:
 ```bash

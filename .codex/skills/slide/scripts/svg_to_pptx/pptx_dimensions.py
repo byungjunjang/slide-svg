@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from . import drawingml_utils
+
 # Import project utility modules
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 try:
@@ -64,7 +66,8 @@ def get_slide_dimensions(
         else:
             width_px, height_px = 1280, 720
 
-    return int(width_px * EMU_PER_PIXEL), int(height_px * EMU_PER_PIXEL)
+    scale = EMU_PER_PIXEL * drawingml_utils.PAGE_SCALE  # 0.75 → 10×5.625in (--gslides)
+    return int(width_px * scale), int(height_px * scale)
 
 
 def get_pixel_dimensions(

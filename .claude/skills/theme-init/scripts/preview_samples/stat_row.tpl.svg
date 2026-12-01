@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
 {{IFNOT:colors.bg=#FFFFFF}}  <rect x="0" y="0" width="1280" height="720" fill="{{TOKEN:colors.bg}}"/>
-{{/IF}}  <text x="56" y="92" font-family="{{TOKEN:typography.font-chain}}" font-size="20" font-weight="500" fill="{{TOKEN:colors.text-secondary}}" letter-spacing="2">CONTENT · 샘플 레이아웃</text>
-  <text x="56" y="150" font-family="{{TOKEN:typography.font-chain}}" font-size="44" font-weight="700" fill="{{TOKEN:colors.text}}">핵심 지표 세 가지</text>
+{{/IF}}  <rect x="52" y="84" width="14" height="42" fill="{{TOKEN:colors.accent}}"/>
+  <text x="88" y="116" font-family="{{TOKEN:typography.font-chain}}" font-size="{{TOKEN:typography.headline.size}}" font-weight="{{TOKEN:typography.headline.weight}}" fill="{{TOKEN:colors.text}}">도입 효과는 세 지표로 보세요</text>
   <rect x="56" y="226" width="360" height="280" rx="16" fill="{{TOKEN:colors.surface}}"{{IF:surface.card_style=hairline}} stroke="{{TOKEN:colors.border}}" stroke-width="{{TOKEN:stroke.divider}}"{{/IF}}/>
   <text x="92" y="338" font-family="{{TOKEN:typography.font-chain}}" font-size="76" font-weight="800" fill="{{TOKEN:colors.accent}}">87%</text>
   <text x="92" y="392" font-family="{{TOKEN:typography.font-chain}}" font-size="24" font-weight="600" fill="{{TOKEN:colors.text}}">도입 후 만족도</text>
@@ -14,6 +14,5 @@
   <text x="900" y="338" font-family="{{TOKEN:typography.font-chain}}" font-size="76" font-weight="800" fill="{{TOKEN:colors.accent}}">42h</text>
   <text x="900" y="392" font-family="{{TOKEN:typography.font-chain}}" font-size="24" font-weight="600" fill="{{TOKEN:colors.text}}">주당 절감 시간</text>
   <text x="900" y="430" font-family="{{TOKEN:typography.font-chain}}" font-size="18" font-weight="400" fill="{{TOKEN:colors.text-secondary}}">팀 8인 기준</text>
-  <line x1="56" y1="636" x2="1224" y2="636" stroke="{{TOKEN:colors.text-secondary}}" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="56" y="678" font-family="{{TOKEN:typography.font-chain}}" font-size="18" font-weight="500" fill="{{TOKEN:colors.text-secondary}}">{{GOVERNING_MESSAGE}}</text>
+  <text x="640" y="680" font-family="{{TOKEN:typography.font-chain}}" font-size="24.89" font-weight="700" text-anchor="middle" fill="{{TOKEN:colors.text}}">{{CONCLUSION}}</text>
 </svg>

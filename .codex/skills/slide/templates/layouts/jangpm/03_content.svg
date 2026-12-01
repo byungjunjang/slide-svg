@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <!-- Lecture Deck — 03 Content (theme-parametric; header/footer shell only; body composed by Executor) -->
+  <!-- Geometry = the user's Google Slides master deck (10×5.625in) × 4/3. No number pill, section label, .gm line, page number or source line: the presenter adds pills and page numbers in the master deck; sources go to the speaker notes -->
 
   <!-- Full-slide rect only for a non-white page — none on white -->
 
-  <!-- Headline bar: title at top (Headline) -->
-  <text x="56" y="96"
+  <!-- Title bar: accent bar + audience-facing title (Headline), one line -->
+  <rect x="52" y="84" width="14" height="42" fill="#4633E3"/>
+  <text x="88" y="116"
         font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
         font-size="32" font-weight="700"
         letter-spacing="-0.64"
@@ -13,36 +15,15 @@
     {{PAGE_TITLE}}
   </text>
 
-  <!-- Optional subtitle under headline (Label, uppercase, tracked) -->
-  <text x="56" y="124"
-        font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="12.8" font-weight="600"
-        letter-spacing="0.64"
-        fill="#6B7280">
-    {{PAGE_EYEBROW}}
-  </text>
-
-  <!-- Thin accent rule under headline (editorial) -->
-  <rect x="56" y="140" width="48" height="2" fill="#4633E3"/>
-
   <!-- CONTENT AREA (Executor fills this region freely) -->
-  <!-- x=56, y=160, w=1168, h=480 — everything above GM, below headline -->
+  <!-- x=56, y=160, w=1168, h=480 — below the title bar, above the bottom conclusion -->
 
-  <!-- Governing Message (GM) — mandatory on every content slide, centered, bottom 64px -->
+  <!-- Optional bottom conclusion — only when the page needs a takeaway its body does not state; delete otherwise. Large (24.89px = the master deck's 14pt on a 10in page), centered; two lines: y=650 and y=682, body ends by y=616 -->
   <text x="640" y="680"
         font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="15.2" font-weight="700"
+        font-size="24.89" font-weight="700"
         text-anchor="middle"
-        fill="#6B7280">
-    {{GOVERNING_MESSAGE}}
-  </text>
-
-  <!-- Page number (bottom right, caption) -->
-  <text x="1224" y="696"
-        font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif"
-        font-size="12.8" font-weight="500"
-        text-anchor="end"
-        fill="#9CA3AF">
-    {{PAGE_NUM}}
+        fill="#1A1A1A">
+    {{CONCLUSION}}
   </text>
 </svg>

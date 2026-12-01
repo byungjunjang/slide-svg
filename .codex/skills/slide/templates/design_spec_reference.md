@@ -79,7 +79,7 @@
 | Content title | headline | [px] | [weight] |
 | Card / section title | title | [px] | [weight] |
 | **Body content** | **body** | **[px]** | [weight] |
-| Annotation / page number | caption | [px] | [weight] |
+| Annotation | caption | [px] | [weight] |
 
 ---
 

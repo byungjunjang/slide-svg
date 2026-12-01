@@ -174,7 +174,7 @@ The role should use the import output to anchor objective facts such as theme co
 
 - Cover: `{{TITLE}}`, `{{SUBTITLE}}`, `{{DATE}}`, `{{AUTHOR}}`
 - Chapter: `{{CHAPTER_NUM}}`, `{{CHAPTER_TITLE}}`
-- Content: `{{PAGE_TITLE}}`, `{{CONTENT_AREA}}`, `{{PAGE_NUM}}`
+- Content: `{{PAGE_TITLE}}`, `{{CONTENT_AREA}}` (no `{{PAGE_NUM}}` — `validate_shells.py` rejects a page number on the content shell)
 - Ending: `{{THANK_YOU}}`, `{{CONTACT_INFO}}`
 - TOC: use indexed placeholders such as `{{TOC_ITEM_1_TITLE}}` and optional `{{TOC_ITEM_1_DESC}}`
 

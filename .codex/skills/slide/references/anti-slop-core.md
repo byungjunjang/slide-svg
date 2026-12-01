@@ -503,9 +503,9 @@ Reveal.js section positioning applies to the HTML preview; see `libraries.md` §
 **Forbidden** in a body slide:
 
 ```
-[ headline ] + [ 1×3 metric_cards ] + [ GM ]
-[ headline ] + [ 2×2 metric_cards ] + [ GM ]
-[ accent display-sm headline ] + [ 2-column text cards ] + [ GM ]
+[ headline ] + [ 1×3 metric_cards ]
+[ headline ] + [ 2×2 metric_cards ]
+[ accent display-sm headline ] + [ 2-column text cards ]
 ```
 
 These reduce the slide to "headline + cards" — a single visual primitive carrying the entire page. The result reads as a generic SaaS web page, not an editorial deck.
@@ -513,11 +513,11 @@ These reduce the slide to "headline + cards" — a single visual primitive carry
 **Correct** body slide composition (one of these — the hybrid is the *default*, single-primitive is the *exception*):
 
 ```
-[ headline ] + [ chart (60%) ] + [ side cards stack (40%) ] + [ takeaway band ] + [ GM ]
-[ headline ] + [ comparison_table ] + [ adjacent mini cards ] + [ verdict row ] + [ GM ]
-[ headline ] + [ definition (50%) ] + [ supporting chart/diagram (50%) ] + [ GM ]
-[ headline ] + [ paired panels: viz + text-led ] + [ GM ]
-[ headline ] + [ hero stat / display-sm ] + [ decomposition cards row ] + [ GM ]
+[ headline ] + [ chart (60%) ] + [ side cards stack (40%) ] + [ takeaway band ]
+[ headline ] + [ comparison_table ] + [ adjacent mini cards ] + [ verdict row ]
+[ headline ] + [ definition (50%) ] + [ supporting chart/diagram (50%) ]
+[ headline ] + [ paired panels: viz + text-led ]
+[ headline ] + [ hero stat / display-sm ] + [ decomposition cards row ]
 ```
 
 See `templates/layouts/<theme>/DESIGN.md` §5.1 (Hybrid Pattern Catalog) for the canonical hybrid patterns this preset is calibrated to.
@@ -560,7 +560,7 @@ In SVG terms: ≥3 congruent `<rect>` chips at a constant `Δx`, each carrying a
 
 ## Rule 21: One Dominant Message, Text as Caption
 
-A content slide makes **one** core assertion. The `.gm` line carries the so-what; the dominant **visual is the evidence**; the remaining text is a *caption* to that visual — not a second essay.
+A content slide makes **one** core assertion. The title carries it; the dominant **visual is the evidence**; the remaining text is a *caption* to that visual — not a second essay.
 
 **Forbidden:**
 
@@ -575,13 +575,13 @@ A content slide makes **one** core assertion. The `.gm` line carries the so-what
 [ one headline assertion ]
 [ dominant visual = evidence (chart / diagram / image / table) ]
 [ ≤3 concise bullets or a one-line caption ]
-[ GM ]
+[ bottom conclusion — only when the body does not state the takeaway ]
 ```
 
 - **Max 3 supporting bullets**, each ideally ≤1 line (this tightens Rule 11's 4–5 ceiling for a single-message body slide). A fourth point means either the slide is doing two jobs (split it) or a bullet is not load-bearing (cut it).
 - One headline-weight text block per slide beyond the title.
 
-**The visual-evidence principle:** the governing message states the claim; the **dominant visual is its evidence** and should clearly lead the content area, with the text deliberately thin (caption, not essay).
+**The visual-evidence principle:** the title states the claim; the **dominant visual is its evidence** and should clearly lead the content area, with the text deliberately thin (caption, not essay).
 
 **Reconciliation with `design-system.md` ("high content density" / "visually full").** Density means a **dominant visual carrying the page**, *not* dense text or stacked cards. "Visually full" = visually *dominant* (the evidence clearly leads the content area), with the text restrained. A slide can be visually rich and textually restrained at the same time — that is the target, not a contradiction.
 
@@ -596,7 +596,7 @@ A content slide makes **one** core assertion. The `.gm` line carries the so-what
 On the fixed **1280×720** canvas, restraint is measurable.
 
 - **Whitespace ≥ 30%.** At least ~30% of the canvas stays unpainted — outer margins, gutters between modules, and breathing room around the dominant visual. The outer content margin (≥56px, per the content-shell spec) is never crossed by primary content.
-- **Top-right quiet zone.** The corner **x ≥ 1024, y ≤ 160** (a ~256×160 region) is kept clear of primary content — at most a small eyebrow/label or the page chrome lives there. It is the eye's entry/rest point.
+- **Top-right quiet zone.** The corner **x ≥ 1024, y ≤ 160** (a ~256×160 region) is kept clear of primary content — nothing but the title's end reaches there. It is the eye's entry/rest point.
 
 **Forbidden:** edge-to-edge fills; content touching all four margins; a card, metric, or chart packed into the top-right corner; a slide whose painted elements blanket the canvas with no quiet region.
 
@@ -623,7 +623,7 @@ A photographic `<image>` is **evidence shown at legible size**, never wallpaper 
 
 — a headline or body set on top of a photo; a photo dropped in at low opacity as a background; a thumbnail-sized decorative photo beside a wall of text.
 
-**Correct alternative:** the photo occupies a dedicated region (≥~40% width) as the evidence; its caption/label sits **outside** the image bounding box (adjacent, not on top); the GM goes below. Text and image share the slide side-by-side, not stacked through each other.
+**Correct alternative:** the photo occupies a dedicated region (≥~40% width) as the evidence; its caption/label sits **outside** the image bounding box (adjacent, not on top). Text and image share the slide side-by-side, not stacked through each other.
 
 **Why:** Text on a photograph harms legibility for both, and demotes the photograph from *evidence* to *decoration*. The image has to be readable **as** the argument (the visual-evidence principle: the visual is the evidence), which it cannot be with type sitting on it.
 

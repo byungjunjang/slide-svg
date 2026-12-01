@@ -3,7 +3,7 @@
 
 Run before declaring a deck 'done'. Any failed check exits non-zero with a
 remediation message, so neither host can ship a deck that skipped the pipeline
-(missing plan, placeholder images, no governing message, stale mirror, ...).
+(missing plan, placeholder images, stale mirror, ...).
 
 Usage:
     python3 .claude/skills/slide/scripts/verify_deck.py output/<project>
@@ -24,7 +24,8 @@ HERE = Path(__file__).resolve().parent          # .../slide/scripts
 SKILLS_DIR = HERE.parents[1]                     # .../skills (slide-plan lives beside slide)
 
 SYSTEMATIC_MIN_PAGES = 10  # /slide Step 4.0 auto-entry threshold (executor-steps-4-6.md)
-GM_Y_RANGE = (655, 705)
+FOOTER_Y_RANGE = (655, 705)  # bottom band: the bottom conclusion sits at y=680
+CHAR_TARGET = 250  # characters per content page, spaces excluded (the presenter's reused slides averaged 194–248)
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 NATIVE_SHAPE_TAGS = ("sp", "grpSp", "cxnSp", "graphicFrame")
 NON_CONTENT_SLIDE_RE = re.compile(
@@ -58,7 +59,7 @@ def plan_page_families(project: Path) -> dict[int, str]:
 
 
 def is_content_slide(svg_path: Path, families: dict[int, str] | None = None) -> bool:
-    """Whether a slide is content-bearing (needs a .gm, meets the density floor).
+    """Whether a slide is content-bearing (meets the density floor, gets the chrome check).
 
     The plan's page_family decides when the page number is in the plan; else
     the filename — a role word in the stem, English or Korean (01_cover.svg,
@@ -138,17 +139,36 @@ def validate_native_pptx(path: Path) -> list[str]:
     return failures
 
 
-def svg_has_gm(svg_text: str) -> bool:
-    """A governing-message line: a <text> anchored middle in the bottom band.
-    Check svg_output (pre-flatten); finalize_svg turns text into paths."""
-    for m in re.finditer(r"<text\b[^>]*>", svg_text):
-        tag = m.group(0)
-        if 'text-anchor="middle"' not in tag:
+def chrome_warnings(project: Path) -> list[str]:
+    """Content pages carrying chrome the default dropped — a page number, a small
+    centered line in the bottom band (.gm), small text above the content area
+    (section label) — or more than CHAR_TARGET characters. WARN only: the user
+    may ask for any of them. Reads svg_output (pre-flatten text)."""
+    from svg_quality_checker import parse_text_elements
+    families = plan_page_families(project)
+    out = []
+    for svg in _svgs(project / "svg_output"):
+        if not is_content_slide(svg, families):
             continue
-        ym = re.search(r'\by="([\d.]+)"', tag)
-        if ym and GM_Y_RANGE[0] <= float(ym.group(1)) <= GM_Y_RANGE[1]:
-            return True
-    return False
+        label = svg.stem.split("_")[0]
+        found, chars = [], 0
+        for (_x, y, fs, _fw, anchor, text, _runs, _pos) in parse_text_elements(
+                svg.read_text(encoding="utf-8", errors="replace")):
+            text = text.strip()
+            chars += len(re.sub(r"\s+", "", text))
+            if re.fullmatch(r"\d{1,3}\s*/\s*\d{1,3}", text) and (y >= FOOTER_Y_RANGE[0] or y < 60):
+                found.append(f"page number '{text}'")
+            elif anchor == "middle" and FOOTER_Y_RANGE[0] <= y <= FOOTER_Y_RANGE[1] and fs < 20:
+                found.append(f".gm-style line '{text[:20]}'")
+            elif y < 160 and fs < 16:
+                found.append(f"small label above the content area '{text[:20]}'")
+        if found:
+            out.append(f"chrome: page {label} carries {', '.join(found)} — the default has none "
+                       "(anti-slop-theme Rule T6); delete it unless the user asked for it")
+        if chars > CHAR_TARGET:
+            out.append(f"text: page {label} has {chars} characters (spaces excluded) "
+                       f"> {CHAR_TARGET} — cut it to the core")
+    return out
 
 
 def svg_canvas_ok(svg_text: str) -> bool:
@@ -510,24 +530,13 @@ def run_checks(project: Path) -> list[str]:
         failures.append("placeholder/degenerate images: " + ", ".join(bad_imgs)
                         + " — real generation required, no fallback")
 
-    # 5. governing-message discipline (svg_output, pre-flatten)
-    if pages:
-        families = plan_page_families(project)
-        content_pages = [p for p in pages if is_content_slide(p, families)]
-        gm = sum(1 for p in content_pages
-                 if svg_has_gm(p.read_text(encoding="utf-8", errors="replace")))
-        floor = len(content_pages)
-        if gm < floor:
-            failures.append(f"governing-message lines missing: {gm}/{floor} "
-                            f"content pages carry a .gm (need {floor}/{floor})")
-
-    # 6. canvas
+    # 5. canvas
     bad_canvas = [p.name for p in pages
                   if not svg_canvas_ok(p.read_text(encoding="utf-8", errors="replace"))]
     if bad_canvas:
         failures.append("non-1280x720 pages: " + ", ".join(bad_canvas))
 
-    # 7. mirror freshness
+    # 6. mirror freshness
     if _sync_check() != 0:
         failures.append(".codex/skills mirror is stale — run sync_codex_mirror.py")
 
@@ -545,7 +554,8 @@ def main() -> int:
     failures = run_checks(project)
     cli_failures, cli_warnings = officecli_checks(project)
     failures.extend(cli_failures)
-    for w in pipeline_status_warnings(project) + cli_warnings + figure_warnings(project):
+    for w in (pipeline_status_warnings(project) + cli_warnings + figure_warnings(project)
+              + chrome_warnings(project)):
         sys.stderr.write(f"  ! WARN {w}\n")
     if failures:
         sys.stderr.write(f"[verify_deck] FAIL ({len(failures)} issue(s)):\n")

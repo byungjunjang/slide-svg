@@ -99,7 +99,6 @@
       <span class="title">One-line summary takeaway that synthesizes both columns.</span>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -138,7 +137,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -190,7 +188,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -235,7 +232,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -287,7 +283,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -351,7 +346,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -394,7 +388,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message — the key insight from this slide.</p>
 </section>
 ```
 
@@ -449,7 +442,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message summarizing the key takeaway from these four items.</p>
 </section>
 ```
 
@@ -492,7 +484,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message highlighting the relationship between these concepts.</p>
 </section>
 ```
 
@@ -561,7 +552,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message summarizing the key takeaway.</p>
 </section>
 ```
 
@@ -609,7 +599,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message summarizing the key takeaway.</p>
 </section>
 ```
 
@@ -663,7 +652,6 @@
       </div>
     </div>
   </div>
-  <p class="gm">Governing message summarizing the key takeaway.</p>
 </section>
 ```
 
@@ -729,7 +717,6 @@
         </div>
       </div>
     </div>
-    <div class="gm">Governing message highlighting the key difference between the two options.</div>
   </div>
 </section>
 ```
@@ -776,7 +763,6 @@
         <span class="body text-secondary">This threshold separates sustainable scaling from premature spending.</span>
       </div>
     </div>
-    <div class="gm">Governing message providing context or evidence for this statement.</div>
   </div>
 </section>
 ```
@@ -855,7 +841,6 @@
         </table>
       </div>
     </div>
-    <div class="gm">Governing message summarizing which option fits which scenario.</div>
   </div>
 </section>
 ```
@@ -902,7 +887,6 @@ CSS additions for comparison (add to skeleton `<style>`):
       </div>
     </div>
   </div>
-  <p class="gm">Governing message explaining the impact of this transformation.</p>
 </section>
 ```
 
@@ -940,7 +924,6 @@ CSS additions for comparison (add to skeleton `<style>`):
         <span class="body">Communicate launch timeline to all stakeholders</span>
       </div>
     </div>
-    <div class="gm">Governing message emphasizing the importance of completing all items before proceeding.</div>
   </div>
 </section>
 ```
@@ -1012,7 +995,6 @@ CSS (included in design system):
         </div>
       </div>
     </div>
-    <div class="gm">Governing message noting the expected duration or focus of today's session.</div>
   </div>
 </section>
 ```
@@ -1033,7 +1015,6 @@ CSS (included in design system):
       <p class="fs-display-sm italic">The best way to predict<br>the future is to <span class="text-accent">invent it</span>.</p>
       <span class="caption">— Alan Kay, Computer Scientist</span>
     </div>
-    <div class="gm">Governing message connecting this quote to the presentation's theme.</div>
   </div>
 </section>
 ```
@@ -1098,7 +1079,6 @@ CSS (included in design system):
         </div>
       </div>
     </div>
-    <div class="gm">Governing message summarizing the platform's key differentiators.</div>
   </div>
 </section>
 ```
@@ -1181,7 +1161,6 @@ CSS (included in design system):
       </div>
     </div>
   </div>
-  <div class="gm">Governing message interpreting the overall trend across these metrics.</div>
 </section>
 ```
 
@@ -1202,7 +1181,6 @@ CSS (included in design system):
         <canvas id="barChart"></canvas>
       </div>
     </div>
-    <div class="gm">Governing message highlighting the key insight from this data distribution.</div>
   </div>
 </section>
 ```
@@ -1279,7 +1257,6 @@ Note: The canvas container uses an inline `style="height: 320px"` — this is an
         <canvas id="lineChart"></canvas>
       </div>
     </div>
-    <div class="gm">Governing message summarizing the trend shown in the chart.</div>
   </div>
 </section>
 ```
@@ -1380,7 +1357,6 @@ Note: The canvas container uses an inline `style="height: 320px"` — this is an
         </div>
       </div>
     </div>
-    <div class="gm">Governing message explaining the distribution shown in the chart.</div>
   </div>
 </section>
 ```
@@ -1504,7 +1480,6 @@ Note: The canvas container uses an inline `style="height: 320px"` — this is an
         </tbody>
       </table>
     </div>
-    <div class="gm">Governing message highlighting a key insight from the tabular data.</div>
   </div>
 </section>
 ```
@@ -1577,7 +1552,6 @@ CSS (included in design system):
       </div>
       <div class="insight-bar">Total timeline: ~12 weeks from discovery to production launch</div>
     </div>
-    <div class="gm">Governing message about the overall process and expected outcomes.</div>
   </div>
 </section>
 ```
@@ -1633,7 +1607,6 @@ CSS (included in design system):
         </div>
       </div>
     </div>
-    <div class="gm">Governing message connecting the visual to the overall narrative.</div>
   </div>
 </section>
 ```
@@ -1659,7 +1632,6 @@ Note: The image placeholder uses inline styles — this is an allowed exception 
       <span class="accent-badge" style="position:absolute;bottom:18%;left:25%;">Label C</span>
       <span class="accent-badge" style="position:absolute;bottom:18%;right:25%;">Label D</span>
     </div>
-    <div class="gm">Governing message explaining the key areas highlighted in the diagram.</div>
   </div>
 </section>
 ```
@@ -1697,7 +1669,6 @@ graph TD
       </div>
     </div>
   </div>
-  <div class="gm">Governing message describing the architecture and data flow.</div>
 </section>
 ```
 
@@ -1779,7 +1750,6 @@ Note: Use `mermaid@11` (not @10). Init MUST be in a separate `<script>` block fr
       </div>
     </div>
   </div>
-  <p class="gm">Governing message about the coding pattern and when to apply it.</p>
 </section>
 ```
 
@@ -1850,24 +1820,15 @@ Use `.text-highlight` or `.text-highlight-strong` to emphasize key phrases withi
 
 ### Insight Bar (Optional)
 
-Use `.insight-bar` as a closing takeaway at the bottom of content slides. It replaces or supplements `.gm` when you want a **bolder, more prominent** closing message that answers "So What?"
+Use `.insight-bar` as the bottom conclusion of a content slide — a **bold, prominent** closing message that answers "So What?". Content slides carry no `.gm` line (anti-slop-theme Rule T6); in SVG the conclusion is plain large text, not a card (`executor.md` §6).
 
 ```html
-<!-- Instead of or in addition to .gm -->
 <div class="insight-bar">
   AI가 모든 것을 다 하는 시대에 사람이 해야 할 일은 <span class="text-highlight-strong">이해하는 것</span>입니다.
 </div>
 ```
 
-**When to use:** When the slide's content leads to a strong concluding insight that deserves visual prominence. Not every slide needs it — use on slides where the "so what" message is the most important takeaway.
-
-**`.gm` vs `.insight-bar`:**
-| | `.gm` | `.insight-bar` |
-|---|---|---|
-| Visual weight | Subtle, small caption | Bold, full-width card |
-| Position | Absolute bottom, border-top | Flex mt-auto, rounded card |
-| Purpose | Running commentary | Key takeaway |
-| Use frequency | Every content slide | Select slides with strong conclusions |
+**When to use:** When the slide's content leads to a strong concluding insight that its body does not already state. Not every slide needs it.
 
 ---
 

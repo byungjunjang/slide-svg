@@ -17,10 +17,10 @@ If a user requests a different canvas (4:3, Xiaohongshu, Story, square, A4, etc.
 ## Layout Principles (1280×720)
 
 - Visual flow: Z-pattern, left → right
-- Margins: slide padding `var(--space-14)` (56px) on all sides; bottom `var(--space-16)` (64px) to reserve `.gm` line space
+- Margins: slide padding `var(--space-14)` (56px) on all sides; bottom `var(--space-16)` (64px) to reserve room for a bottom conclusion
 - Card dimensions (guideline): single-row 530–600px wide, double-row 265–295px wide
 - Title area: ~100px tall at top (`.headline`, 32px)
-- GM (governing message) bar: absolutely positioned, bottom 64px, horizontally centered
+- No `.gm` line or page number (anti-slop-theme Rule T6); an optional bottom conclusion sits centered at the bottom
 
 ## ViewBox Template
 

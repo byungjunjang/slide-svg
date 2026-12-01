@@ -35,7 +35,7 @@
 | `--surface-alt` | `{{TOKEN:colors.surface-alt}}` | Subtle grouped background |
 | `--text` | `{{TOKEN:colors.text}}` | Main text (never pure `#000`) |
 | `--text-secondary` | `{{TOKEN:colors.text-secondary}}` | Secondary text |
-| `--text-tertiary` | `{{TOKEN:colors.text-tertiary}}` | Captions, page numbers |
+| `--text-tertiary` | `{{TOKEN:colors.text-tertiary}}` | Captions |
 | `--accent` | `{{TOKEN:colors.accent}}` | Primary accent |
 | `--accent-soft` | `{{TOKEN:colors.accent-soft}}` | Accent-tinted background / highlight column |
 | `--accent-ink` | `{{TOKEN:colors.accent-ink}}` | Accent pressed / darker variant |
@@ -73,7 +73,7 @@
 | Title | {{TOKEN:typography.title.size}} | {{TOKEN:typography.title.weight}} | {{TOKEN:typography.title.line-height}} | {{TOKEN:typography.title.letter-spacing}} | Card titles, subtitles |
 | Body | {{TOKEN:typography.body.size}} | {{TOKEN:typography.body.weight}} | {{TOKEN:typography.body.line-height}} | {{TOKEN:typography.body.letter-spacing}} | Body text |
 | Caption | {{TOKEN:typography.caption.size}} | {{TOKEN:typography.caption.weight}} | {{TOKEN:typography.caption.line-height}} | {{TOKEN:typography.caption.letter-spacing}} | Labels, annotations |
-| Label | {{TOKEN:typography.label.size}} | {{TOKEN:typography.label.weight}} | {{TOKEN:typography.label.line-height}} | {{TOKEN:typography.label.letter-spacing}} | Uppercase taxonomy labels (eyebrow) |
+| Label | {{TOKEN:typography.label.size}} | {{TOKEN:typography.label.weight}} | {{TOKEN:typography.label.line-height}} | {{TOKEN:typography.label.letter-spacing}} | Uppercase taxonomy labels inside the body (never a section label above or below the title) |
 
 ## Spacing System
 
@@ -94,7 +94,7 @@
 | `--space-16` | {{TOKEN:spacing.16}} |
 
 Key spacing values:
-- Slide padding: `var(--space-14)` (bottom padding `var(--space-16)` to reserve GM space)
+- Slide padding: `var(--space-14)` (bottom padding `var(--space-16)` to reserve room for a bottom conclusion)
 - Card padding: `var(--card-padding)` = `var(--space-6)`
 - Card gap: `var(--card-gap)` = `var(--space-6)`
 
@@ -131,15 +131,14 @@ Key spacing values:
 - **Point of view:** {{TOKEN:voice.pov}}
 - **Register:** {{TOKEN:voice.register}}
 - **Forbidden phrases:** {{TOKEN:voice.forbidden_phrases|csv}}
-- **GM line hint:** {{TOKEN:voice.gm_style_hint}}
+- **Bottom-conclusion hint:** {{TOKEN:voice.gm_style_hint}}
 
 ## Slide Layout
 
 - Title/section/closing slides: add `.slide-centered` class for `justify-content: center`
 - Content slides: title (`<h2 class="headline">`) stays at top, body content wrapped in `<div class="slide-body">` which fills remaining space from the top
 - **CRITICAL: Content slides MUST use `<div class="slide-body">` wrapper** — NOT `<div class="flex-col gap-6">`. The `.slide-body` class has `flex: 1; justify-content: flex-start; padding-top: var(--space-4);` which places content immediately below the headline, maximizing fill rate.
-- Structure for content slides: `<section> → <h2 class="headline"> + <div class="slide-body"> (content fills from top) + <div class="gm"> (absolutely positioned bottom)`
-- GM is absolutely positioned at the bottom; do NOT add `position: relative` to section (Reveal.js's own positioning serves as context)
+- Structure for content slides: `<section> → <h2 class="headline"> + <div class="slide-body"> (content fills from top)`, plus an optional `<div class="insight-bar">` bottom conclusion — no `.gm` line, no page number (anti-slop-theme Rule T6)
 - Must add `.reveal .slides > section.present { display: flex !important; }` to override Reveal.js's `display: block`
 - `.accent-badge` uses `padding: var(--space-2) var(--space-4)` and `font-size: var(--fs-body)` — NOT caption size
 - `.display` class is reserved for title slides, section dividers, and closing slides only

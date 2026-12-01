@@ -21,7 +21,8 @@ from xml.etree import ElementTree as ET
 
 from .drawingml_context import ConvertContext, ShapeResult
 from .drawingml_styles import build_stroke_xml, get_stroke_opacity
-from .drawingml_utils import EMU_PER_PX, _f, ctx_x, ctx_y, px_to_emu
+from . import drawingml_utils
+from .drawingml_utils import _f, ctx_x, ctx_y, px_to_emu
 
 START, END = 'data-pptx-start', 'data-pptx-end'
 ROUTE_TAGS = ('line', 'polyline', 'path')
@@ -148,7 +149,7 @@ def record_target(svg_id: str, shape_xml: str, ctx: ConvertContext) -> None:
     """Remember a converted shape's id, preset and box for the routes."""
     sid, frame, prst = _CNVPR_RE.search(shape_xml), _XFRM_RE.search(shape_xml), _PRST_RE.search(shape_xml)
     if sid and frame and prst and prst.group(1) in ('rect', 'roundRect', 'ellipse'):
-        box = tuple(int(v) / EMU_PER_PX for v in frame.groups())
+        box = tuple(int(v) / drawingml_utils.EMU_PER_PX for v in frame.groups())
         ctx.targets[svg_id] = (sid.group(1), 'ellipse' if prst.group(1) == 'ellipse' else 'rect', box)
 
 

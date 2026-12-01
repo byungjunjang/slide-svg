@@ -7,6 +7,7 @@ import argparse
 from datetime import datetime
 from pathlib import Path
 
+from .drawingml_utils import set_page_scale
 from .pptx_dimensions import CANVAS_FORMATS, get_project_info
 from .pptx_discovery import find_svg_files, find_notes_files
 from .pptx_builder import create_pptx_with_native_svg
@@ -88,8 +89,13 @@ Speaker notes (enabled by default):
     parser.add_argument('--no-embed-fonts', action='store_true',
                         help='Do not embed the installed Pretendard TrueType faces '
                              'the deck uses (default: embed full fonts)')
+    parser.add_argument('--gslides', action='store_true',
+                        help='10x5.625in page (Google Slides default) instead of 13.333x7.5in: '
+                             'every length and font size at 0.75x, layout unchanged')
 
     args = parser.parse_args()
+    if args.gslides:
+        set_page_scale(0.75)
 
     project_path = Path(args.project_path)
     if not project_path.exists():

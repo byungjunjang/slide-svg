@@ -44,7 +44,7 @@ If `slide_plan.json` exists at `output/<project>/slide_plan.json` when `/slide` 
 - The deck is **≥ 10 slides**
 - The user provided source files (xlsx / md / pdf / docx / pptx)
 - The brief carries a quality keyword (`계획` / `철저` / `상세` / `꼼꼼` / `체계` / `완성도` / `thorough` / `detailed` / …)
-- The deck is a lecture, executive report, or sales deck
+- The deck is a lecture, executive report, or sales deck (a request for slides to insert into an existing lecture deck is not a lecture deck)
 
 Only the bypass keywords (`간단히`, `빠르게`, `quick`, `simple로`, `plan 없이`) skip it; `/slide` then runs Standalone. When the user invokes `/slide-plan` directly, run it as asked.
 
@@ -148,6 +148,13 @@ cover → status_summary → progress(evidence) × 2–4
 #### proposal / keynote
 Adapt from brief; no enforced arc.
 
+#### insert (any `deck_type`)
+The user wants slides to put into a lecture deck they already have (`강의안에 넣을`, `강의 덱에 넣을`, `끼워 넣을`, `한 장짜리`, `슬라이드 한 장` — `slide/references/executor-steps-4-6.md` Step 4.0):
+```
+[body] × N   (N = the count the user names, else 1)
+```
+No cover, agenda, chapter, recap, cta or appendix — every slide is `page_family: body`. Reports and proposals keep their cover and ending.
+
 ### Step 4: Build `content_inventory[]`
 
 For each user-provided source file (or in-conversation source):
@@ -183,13 +190,13 @@ For each slide, populate (minimum):
   "slide_number": 3,
   "slide_role": "evidence",            // from slide-role-enum.md
   "page_family": "body",               // title | chapter | body | end
-  "working_title": "MAU 18개월 성장 추이",
+  "working_title": "채널을 늘린 뒤 MAU 성장은 어떻게 달라졌을까요?",
   "core_message": "2024 H2 이후 단일채널 의존도가 떨어지며 성장률이 안정화됨.",
   "audience_takeaway": "이제 채널 다변화는 가설이 아니라 검증된 전략.",
   "why_here": "context 슬라이드에서 'why now' 제시 직후, 첫 데이터 evidence로 배치.",
   "recommended_layout_family": "data",
   "content_blocks": [
-    { "block_type": "title", "purpose": "anchor the evidence claim", "content_instruction": "MAU 18개월 성장 추이" },
+    { "block_type": "title", "purpose": "anchor the evidence claim", "content_instruction": "채널을 늘린 뒤 MAU 성장은 어떻게 달라졌을까요?" },
     { "block_type": "chart", "purpose": "show 18-month trend", "content_instruction": "line chart, MAU monthly, accent series" },
     { "block_type": "callout", "purpose": "name the inflection", "content_instruction": "2024-09 채널 다변화 시작점 표기" }
   ],
@@ -210,6 +217,8 @@ For each slide, populate (minimum):
   "priority": "must"
 }
 ```
+
+**`working_title`** — the slide's title as the audience reads it: a question (`~하려면?`), a recommendation (`~를 추천합니다`), a topic and tip (`~의 핵심 : ~`) or a plain 합니다체 statement — not a bare `~한다` sentence (`slide/references/anti-slop-theme.md` Rule T6). Check AI model and product names against their current names before you write them (`GPT-6` → `Sol` / `Astra`).
 
 **`figures[]`** — every number the slide will show, each with its kind and basis. `/slide` shows only these numbers and tags the computed, projected, assumed and web-filled ones on the page.
 

@@ -132,7 +132,7 @@ def _run_render_chain() -> int:
     Step 5 composed shells) when present, else the global _source/ baseline.
     validate_shells runs immediately after and is FATAL — a composed shell that
     broke a permanent lock (canvas, font chain, banned feature, content-shell
-    light lock, GM line) must abort before downstream files reference it.
+    light lock, content-shell chrome) must abort before downstream files reference it.
     """
     for step, script, extra in RENDER_CHAIN:
         path = SCRIPTS_DIR / script

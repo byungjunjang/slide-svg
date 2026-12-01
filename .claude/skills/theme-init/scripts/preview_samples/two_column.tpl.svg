@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
 {{IFNOT:colors.bg=#FFFFFF}}  <rect x="0" y="0" width="1280" height="720" fill="{{TOKEN:colors.bg}}"/>
-{{/IF}}  <text x="56" y="92" font-family="{{TOKEN:typography.font-chain}}" font-size="20" font-weight="500" fill="{{TOKEN:colors.text-secondary}}" letter-spacing="2">CONTENT · 샘플 레이아웃</text>
-  <text x="56" y="150" font-family="{{TOKEN:typography.font-chain}}" font-size="44" font-weight="700" fill="{{TOKEN:colors.text}}">좌우 2단 구성</text>
+{{/IF}}  <rect x="52" y="84" width="14" height="42" fill="{{TOKEN:colors.accent}}"/>
+  <text x="88" y="116" font-family="{{TOKEN:typography.font-chain}}" font-size="{{TOKEN:typography.headline.size}}" font-weight="{{TOKEN:typography.headline.weight}}" fill="{{TOKEN:colors.text}}">지금 진입을 추천합니다</text>
   <text x="56" y="244" font-family="{{TOKEN:typography.font-chain}}" font-size="26" font-weight="600" fill="{{TOKEN:colors.text}}">왜 지금인가</text>
   <text x="56" y="296" font-family="{{TOKEN:typography.font-chain}}" font-size="20" font-weight="400" fill="{{TOKEN:colors.text-secondary}}">시장 전환이 가속되며 의사결정 창이</text>
   <text x="56" y="326" font-family="{{TOKEN:typography.font-chain}}" font-size="20" font-weight="400" fill="{{TOKEN:colors.text-secondary}}">좁아지고 있다. 지금이 진입 적기다.</text>
@@ -14,6 +14,5 @@
   <text x="724" y="404" font-family="{{TOKEN:typography.font-chain}}" font-size="22" font-weight="500" fill="{{TOKEN:colors.text}}">기존 워크플로우와 호환</text>
   <circle cx="700" cy="454" r="5" fill="{{TOKEN:colors.accent}}"/>
   <text x="724" y="462" font-family="{{TOKEN:typography.font-chain}}" font-size="22" font-weight="500" fill="{{TOKEN:colors.text}}">단계적 롤아웃 가능</text>
-  <line x1="56" y1="636" x2="1224" y2="636" stroke="{{TOKEN:colors.text-secondary}}" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="56" y="678" font-family="{{TOKEN:typography.font-chain}}" font-size="18" font-weight="500" fill="{{TOKEN:colors.text-secondary}}">{{GOVERNING_MESSAGE}}</text>
+  <text x="640" y="680" font-family="{{TOKEN:typography.font-chain}}" font-size="24.89" font-weight="700" text-anchor="middle" fill="{{TOKEN:colors.text}}">{{CONCLUSION}}</text>
 </svg>

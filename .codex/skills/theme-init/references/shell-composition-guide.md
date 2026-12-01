@@ -46,7 +46,7 @@ Rules for the templates:
   band tokens fall back to their light sibling automatically
   (`shell-text`→`text`, etc.), so a monochrome theme still renders.
 - **Keep content placeholders** (`{{TITLE}}`, `{{PAGE_TITLE}}`,
-  `{{GOVERNING_MESSAGE}}`, …) untouched for the Executor to fill.
+  `{{CONCLUSION}}`, …) untouched for the Executor to fill.
 - **Narrative shells** (`01_cover` / `02_chapter` / `04_ending`) may go
   full-bleed on `shell-bg`, place the spectrum row, and use a CTA button
   in `shell-accent`.
@@ -56,7 +56,8 @@ Rules for the templates:
   full-slide rect becomes a click-swallowing box in PowerPoint.
 - **The content shell (`03_content`) stays light** — `bg`/`surface`
   background, `text`/`text-secondary` ink, single `accent`. It MUST keep
-  the `{{GOVERNING_MESSAGE}}` GM line. Never paint the band fill or a
+  the `{{PAGE_TITLE}}` title bar and carry no `{{GOVERNING_MESSAGE}}`,
+  `{{PAGE_NUM}}`, `{{PAGE_EYEBROW}}` or `{{PAGE_PILL}}`. Never paint the band fill or a
   spectrum hue here. (The light-mode relaxation is scoped to the
   narrative band; `validate_shells.py` enforces this.)
 - **Permanent locks apply** (see "Locks that persist across themes"):

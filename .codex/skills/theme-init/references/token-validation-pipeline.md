@@ -36,8 +36,8 @@ This runs:
    it exists (the Step 5 output below), otherwise the global baseline
    `templates/layouts/_source/*.tpl.svg` (stock jangpm geometry).
 6. **`validate_shells.py`** (FATAL) — checks the rendered shells against
-   the permanent locks (1280×720, font chain on every `<text>`, GM line
-   on the content shell, no banned SVG features, content shell stays
+   the permanent locks (1280×720, font chain on every `<text>`, title and
+   no `.gm` line / page number on the content shell, no banned SVG features, content shell stays
    light). Aborts the chain before any downstream file references a
    broken shell.
 7. **`preview_shells.py`** (non-fatal) — writes one self-contained page,

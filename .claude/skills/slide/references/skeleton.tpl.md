@@ -238,18 +238,6 @@
     .trend-positive { color: var(--positive); }
     .trend-negative { color: var(--negative); }
 
-    /* === GOVERNING MESSAGE === */
-    .gm {
-      position: absolute;
-      bottom: var(--space-6);
-      left: var(--space-14);
-      right: var(--space-14);
-      font-size: var(--fs-body);
-      font-weight: var(--fw-headline);
-      color: var(--text-secondary);
-      text-align: center;
-    }
-
     /* === HERO QUOTE === */
     .hero-quote {
       background: var(--accent-soft);

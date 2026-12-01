@@ -23,8 +23,8 @@
 | **Format** | PPT 16:9 |
 | **Dimensions** | 1280×720 |
 | **viewBox** | `0 0 1280 720` |
-| **Margins** | Left/right `56px` (`--space-14`), bottom `64px` (`--space-16`, reserved for GM line) |
-| **Content Area** | x=56, y=160, w=1168, h=480 on content pages (below headline, above GM) |
+| **Margins** | Left/right `56px` (`--space-14`), bottom `64px` (`--space-16`, reserved for a bottom conclusion) |
+| **Content Area** | x=56, y=160, w=1168, h=480 on content pages (below the title bar, above the bottom conclusion) |
 
 ---
 
@@ -40,8 +40,8 @@ The Jangpm lock forbids deviation. Executor does not recolor.
 | **Surface** | `#FFFFFF` | `--surface` | Card / container |
 | **Surface alt** | `#F5F5F4` | `--surface-alt` | Subtle grouped background |
 | **Text primary** | `#1A1A1A` | `--text` | Main text (never pure black) |
-| **Text secondary** | `#6B7280` | `--text-secondary` | Body secondary, GM |
-| **Text tertiary** | `#9CA3AF` | `--text-tertiary` | Captions, page numbers |
+| **Text secondary** | `#6B7280` | `--text-secondary` | Body secondary |
+| **Text tertiary** | `#9CA3AF` | `--text-tertiary` | Captions |
 | **Border** | `#E5E7EB` | `--border` | Default dividers, card borders |
 | **Border strong** | `#D4D4D4` | `--border-strong` | Stronger divider |
 | **Accent** | `#4633E3` | `--accent` | Single indigo-violet accent — **max 1–2 events per slide** |
@@ -93,10 +93,10 @@ Executor MUST write this full chain in `font-family` on every `<text>` element.
 ## V. Layout Principles
 
 - **8 px grid** — every x/y/width/height on an 8-multiple (or one of `--space-N`)
-- **Slide padding** — 56px left/right, 56px top, 64px bottom (GM reserve)
-- **Headline zone** — y=56 to y=140 (`{{PAGE_TITLE}}` + optional eyebrow + accent rule)
+- **Slide padding** — 56px left/right, 56px top, 64px bottom (bottom-conclusion reserve)
+- **Title zone** — y=84 to y=126: accent bar (x=52, y=84, 14×42) + `{{PAGE_TITLE}}` (x=88, y=116). No number pill by default (the presenter adds one when needed)
 - **Body zone** — y=160 to y=640
-- **GM zone** — y=648 to y=704 (text centered at y=680)
+- **Bottom conclusion (optional)** — `{{CONCLUSION}}` centered, 24.89px (14pt) / 700 at y=680 (two lines: y=650 and y=682, body ends by y=616)
 - **Card padding** — 24px (`--space-6`); card gap 24px
 - **Card radius** — 12px (`--radius-lg`)
 - **Borders** — always `1px solid #E5E7EB`; no decorative partial borders (no left-only accent bars)
@@ -131,22 +131,17 @@ Executor MUST write this full chain in `font-family` on every `<text>` element.
 
 ## IX. Content Outline
 
-[Filled by Strategist — per-page breakdown with page type (cover / chapter / content / ending), headline, body plan, GM line.]
+[Filled by Strategist — per-page breakdown with page type (cover / chapter / content / ending), audience-facing title, body plan, bottom conclusion if the page needs one.]
 
-### GM (Governing Message) Rule
+### Title & Bottom Conclusion Rule
 
-Every content slide MUST have a `.gm` line:
-- One sentence, declarative
-- The "so-what" / takeaway / lesson — not a restatement of the title
-- Korean-first (match deck language); concise (ideally ≤30 characters)
-- Rendered at y=680, centered, `#6B7280`, 15.2px, weight 700
+Every content slide carries the title bar. The title speaks to the audience, on one line:
+- Question — "에이전트에게 일을 잘 시키려면?"
+- Recommendation — "빌더와 사용자를 나눠 도구와 과금을 다르게 줄 것을 추천합니다"
+- Topic and tip — "좋은 지시의 핵심 : 목표와 기준"
+- Plain 합니다체 statement — "만들 때는 큰 모델, 돌릴 때는 가벼운 모델을 씁니다"
 
-Example GM lines (from reference deck):
-- "안정적 매출 유지, 수익성 개선 및 확장 단계"
-- "덜 사고, 더 따진다 / 온라인 증가, 오프라인 감소"
-- "월 평균 매출 4억 → 4.8억"
-
-Title, chapter, and ending slides do NOT require `.gm`.
+No section label above or below the title, no `.gm` line, no page number, no source line (sources go to the speaker notes). A bottom conclusion goes only on a page whose body does not already state its takeaway: one or two sentences, 24.89px (14pt) / 700 / `#1A1A1A`, centered — never a restatement of the title. A content page holds at most 250 characters (spaces excluded).
 
 ---
 
@@ -173,7 +168,7 @@ Title, chapter, and ending slides do NOT require `.gm`.
 | ---- | ------- |
 | `01_cover.svg` | Cover / title slide |
 | `02_chapter.svg` | Chapter / section divider |
-| `03_content.svg` | Content slide shell (header / footer / GM; Executor fills body) |
+| `03_content.svg` | Content slide shell (title bar / bottom conclusion; Executor fills body) |
 | `04_ending.svg` | Closing / thank-you slide |
 
-Each template contains `{{PLACEHOLDER}}` tokens that the Executor replaces per slide. Executor may freely compose additional SVG in the content area of `03_content.svg` (x=56, y=160, w=1168, h=480) while preserving the headline bar and GM line.
+Each template contains `{{PLACEHOLDER}}` tokens that the Executor replaces per slide. Executor may freely compose additional SVG in the content area of `03_content.svg` (x=56, y=160, w=1168, h=480) while preserving the title bar.

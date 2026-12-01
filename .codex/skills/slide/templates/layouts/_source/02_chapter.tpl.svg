@@ -42,13 +42,4 @@
 
   <!-- Structural divider -->
   <line x1="56" y1="672" x2="1224" y2="672" stroke="{{TOKEN:colors.border}}" stroke-width="{{TOKEN:stroke.divider}}"/>
-
-  <!-- Page number (bottom right) -->
-  <text x="1224" y="696"
-        font-family="{{TOKEN:typography.font-chain}}"
-        font-size="{{TOKEN:typography.caption.size}}" font-weight="{{TOKEN:typography.caption.weight}}"
-        text-anchor="end"
-        fill="{{TOKEN:colors.text-tertiary}}">
-    {{PAGE_NUM}}
-  </text>
 </svg>

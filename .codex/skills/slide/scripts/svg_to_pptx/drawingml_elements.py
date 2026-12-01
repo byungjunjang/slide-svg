@@ -8,10 +8,10 @@ import base64
 from typing import Any
 from xml.etree import ElementTree as ET
 
-from . import font_metrics
+from . import drawingml_utils, font_metrics
 from .drawingml_context import ConvertContext, ShapeResult
 from .drawingml_utils import (
-    SVG_NS, XLINK_NS, ANGLE_UNIT, FONT_PX_TO_HUNDREDTHS_PT, DASH_PRESETS,
+    SVG_NS, XLINK_NS, ANGLE_UNIT, DASH_PRESETS,
     px_to_emu, _f, _get_attr,
     ctx_x, ctx_y, ctx_w, ctx_h,
     parse_hex_color, resolve_url_id, get_effective_filter_id,
@@ -720,7 +720,7 @@ def _build_run_xml(
 
     text_dec = run.get('text_decoration', '')
 
-    sz = round(fs_px * FONT_PX_TO_HUNDREDTHS_PT)
+    sz = round(fs_px * drawingml_utils.FONT_PX_TO_HUNDREDTHS_PT)
     b_attr = ' b="1"' if fw in ('bold', '600', '700', '800', '900') else ''
     i_attr = ' i="1"' if fstyle == 'italic' else ''
     u_attr = ' u="sng"' if 'underline' in text_dec else ''
@@ -812,7 +812,7 @@ def convert_text(elem: ET.Element, ctx: ConvertContext) -> ShapeResult | None:
     letter_spacing = _get_attr(elem, 'letter-spacing', ctx)
     if letter_spacing:
         try:
-            spc_val = float(letter_spacing) * 100
+            spc_val = float(letter_spacing) * 100 * drawingml_utils.PAGE_SCALE
             spc_attr = f' spc="{int(spc_val)}"'
         except ValueError:
             pass

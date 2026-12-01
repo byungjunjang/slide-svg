@@ -30,8 +30,8 @@
         "surface":         { "$ref": "#/$defs/hex", "description": "Card / container background." },
         "surface-alt":     { "$ref": "#/$defs/hex", "description": "Subtle grouped background." },
         "text":            { "$ref": "#/$defs/hex", "description": "Primary text (never pure black)." },
-        "text-secondary":  { "$ref": "#/$defs/hex", "description": "Secondary text, GM line." },
-        "text-tertiary":   { "$ref": "#/$defs/hex", "description": "Captions, page numbers." },
+        "text-secondary":  { "$ref": "#/$defs/hex", "description": "Secondary text." },
+        "text-tertiary":   { "$ref": "#/$defs/hex", "description": "Captions." },
         "border":          { "$ref": "#/$defs/hex", "description": "Default dividers, card borders." },
         "border-strong":   { "$ref": "#/$defs/hex", "description": "Stronger divider." },
         "accent":          { "$ref": "#/$defs/hex", "description": "Single primary accent. Max 1-2 events per slide." },
@@ -65,7 +65,7 @@
         "title":      { "$ref": "#/$defs/typeScale", "description": "Card titles, subtitles." },
         "body":       { "$ref": "#/$defs/typeScale", "description": "Body text baseline." },
         "caption":    { "$ref": "#/$defs/typeScale", "description": "Labels, annotations." },
-        "label":      { "$ref": "#/$defs/typeScale", "description": "Uppercase taxonomy labels (eyebrow)." }
+        "label":      { "$ref": "#/$defs/typeScale", "description": "Uppercase taxonomy labels inside the body (never a section label by the title)." }
       }
     },
     "radius": {
@@ -139,11 +139,11 @@
         "forbidden_phrases": {
           "type": "array",
           "items": { "type": "string" },
-          "description": "Phrases to avoid in GM and speaker notes (e.g., \"여러분\", marketing tone)."
+          "description": "Phrases to avoid in titles, bottom conclusions and speaker notes (e.g., \"여러분\", marketing tone)."
         },
         "gm_style_hint": {
           "type": "string",
-          "description": "One-sentence hint the Executor uses when composing .gm lines."
+          "description": "One-sentence hint the Executor uses when composing a bottom conclusion (the key keeps its legacy .gm name)."
         }
       }
     },

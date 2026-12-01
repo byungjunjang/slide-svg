@@ -12,7 +12,9 @@ Locks enforced (see CLAUDE.md "핵심 제약" + references/shared-standards.md �
     3. No banned SVG features (<style>/class/@font-face/<foreignObject>/textPath/
        <script>/<animate*>/<set>/<symbol>/<iframe>/<mask>/rgba()).
     4. Every <text> carries the active-theme font chain verbatim.
-    5. The content shell carries the {{GOVERNING_MESSAGE}} placeholder (GM line).
+    5. The content shell carries {{PAGE_TITLE}} and none of the chrome the
+       default dropped: {{GOVERNING_MESSAGE}} (.gm line), {{PAGE_NUM}} (page
+       number), {{PAGE_EYEBROW}} (section label), {{PAGE_PILL}} (number pill).
     6. Light-mode lock: the content shell must NOT carry a LARGE narrative-band
        fill (`shell-bg`) or `shell-spectrum` fill that covers most of the canvas.
        Judged by GEOMETRY, not by a raw hex match — a single small accent cue
@@ -151,9 +153,14 @@ def check_shell(path: Path, name: str, theme: dict, errors: list[str]) -> None:
         elif chain and chain not in tag:
             errors.append(f"{name}: a <text> font-family is not the active theme chain")
 
-    # 5. GM line on the content shell.
-    if name == CONTENT_SHELL and "{{GOVERNING_MESSAGE}}" not in text:
-        errors.append(f"{name}: content shell must carry the {{{{GOVERNING_MESSAGE}}}} GM placeholder")
+    # 5. Content shell chrome: a title, and no .gm line / page number / section label / number pill.
+    if name == CONTENT_SHELL:
+        if "{{PAGE_TITLE}}" not in text:
+            errors.append(f"{name}: content shell must carry the {{{{PAGE_TITLE}}}} title placeholder")
+        for ph in ("GOVERNING_MESSAGE", "PAGE_NUM", "PAGE_EYEBROW", "PAGE_PILL"):
+            if "{{" + ph + "}}" in text:
+                errors.append(f"{name}: content shell must not carry {{{{{ph}}}}} — "
+                              "no .gm line, page number, section label or number pill by default")
 
     # 6. Light-mode lock on the content shell — no LARGE narrative-band / spectrum
     #    fill. Judged by GEOMETRY (a band covers most of the canvas), not by a raw

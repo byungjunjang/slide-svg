@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
   <!-- Lecture Deck — 03 Content (theme-parametric; header/footer shell only; body composed by Executor) -->
+  <!-- Geometry = the user's Google Slides master deck (10×5.625in) × 4/3. No number pill, section label, .gm line, page number or source line: the presenter adds pills and page numbers in the master deck; sources go to the speaker notes -->
 
   <!-- Full-slide rect only for a non-white page — none on white -->
 {{IFNOT:colors.bg=#FFFFFF}}  <rect width="1280" height="720" fill="{{TOKEN:colors.bg}}"/>
 {{/IF}}
-  <!-- Headline bar: title at top (Headline) -->
-  <text x="56" y="96"
+  <!-- Title bar: accent bar + audience-facing title (Headline), one line -->
+  <rect x="52" y="84" width="14" height="42" fill="{{TOKEN:colors.accent}}"/>
+  <text x="88" y="116"
         font-family="{{TOKEN:typography.font-chain}}"
         font-size="{{TOKEN:typography.headline.size}}" font-weight="{{TOKEN:typography.headline.weight}}"
         letter-spacing="{{TOKEN:typography.headline.letter-spacing}}"
@@ -14,36 +16,15 @@
     {{PAGE_TITLE}}
   </text>
 
-  <!-- Optional subtitle under headline (Label, uppercase, tracked) -->
-  <text x="56" y="124"
-        font-family="{{TOKEN:typography.font-chain}}"
-        font-size="{{TOKEN:typography.label.size}}" font-weight="{{TOKEN:typography.label.weight}}"
-        letter-spacing="{{TOKEN:typography.label.letter-spacing}}"
-        fill="{{TOKEN:colors.text-secondary}}">
-    {{PAGE_EYEBROW}}
-  </text>
-
-  <!-- Thin accent rule under headline (editorial) -->
-  <rect x="56" y="140" width="48" height="2" fill="{{TOKEN:colors.accent}}"/>
-
   <!-- CONTENT AREA (Executor fills this region freely) -->
-  <!-- x=56, y=160, w=1168, h=480 — everything above GM, below headline -->
+  <!-- x=56, y=160, w=1168, h=480 — below the title bar, above the bottom conclusion -->
 
-  <!-- Governing Message (GM) — mandatory on every content slide, centered, bottom 64px -->
+  <!-- Optional bottom conclusion — only when the page needs a takeaway its body does not state; delete otherwise. Large (24.89px = the master deck's 14pt on a 10in page), centered; two lines: y=650 and y=682, body ends by y=616 -->
   <text x="640" y="680"
         font-family="{{TOKEN:typography.font-chain}}"
-        font-size="{{TOKEN:typography.body.size}}" font-weight="700"
+        font-size="24.89" font-weight="700"
         text-anchor="middle"
-        fill="{{TOKEN:colors.text-secondary}}">
-    {{GOVERNING_MESSAGE}}
-  </text>
-
-  <!-- Page number (bottom right, caption) -->
-  <text x="1224" y="696"
-        font-family="{{TOKEN:typography.font-chain}}"
-        font-size="{{TOKEN:typography.caption.size}}" font-weight="{{TOKEN:typography.caption.weight}}"
-        text-anchor="end"
-        fill="{{TOKEN:colors.text-tertiary}}">
-    {{PAGE_NUM}}
+        fill="{{TOKEN:colors.text}}">
+    {{CONCLUSION}}
   </text>
 </svg>

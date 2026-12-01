@@ -80,7 +80,7 @@ Validate SVG technical compliance.
 ./scripts/_py.sh scripts/svg_quality_checker.py examples/project --outline
 ```
 
-`--outline` prints one `NN | title | .gm` row per page instead of checking — the deck's message line for a flow review (the title is the largest headline-band line with 4+ letters, so a hero number is never the title).
+`--outline` prints one `NN | title | conclusion` row per page instead of checking — the deck's message line for a flow review (the title is the largest headline-band line with 4+ letters, so a hero number is never the title).
 
 Checks include:
 - `viewBox`

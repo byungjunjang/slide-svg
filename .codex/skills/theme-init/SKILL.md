@@ -78,7 +78,7 @@ Read the whole thing. Watch for:
   regional fallbacks (`'Apple SD Gothic Neo'`, `'Malgun Gothic'`,
   `sans-serif` for Korean; `-apple-system, 'Segoe UI', Roboto,
   sans-serif` for Latin-first).
-- **Voice**: tone, POV, register, forbidden phrases, GM style hint
+- **Voice**: tone, POV, register, forbidden phrases, bottom-conclusion hint (`gm_style_hint`)
 
 ### 1.5 Ingest a reference deck (optional)
 
@@ -144,7 +144,7 @@ Write your output to a scratch file, for example
     --fill-from /tmp/theme-draft.json
 ```
 
-핵심 게이트: `validate_shells.py`가 영구 락(1280×720, 폰트 체인, GM 라인,
+핵심 게이트: `validate_shells.py`가 영구 락(1280×720, 폰트 체인, content 셸 제목·`.gm` 없음,
 금지 SVG 피처, content 셸 라이트 유지)을 FATAL로 검사해 위반 시 체인을
 중단한다. 첫 베이크는 `_shell_src/`가 없어 글로벌 `_source/` 베이스라인
 셸을 렌더한다. 검증 실패 시 지적된 필드만 고쳐 재실행 — 스크립트는
@@ -175,7 +175,7 @@ Sections requiring agent authorship:
 | 5 | **Layout grammar** | this preset's `recommended_layout_family` vocabulary — group `references/patterns.md` patterns into 5–8 families |
 | 5.1 | **Hybrid Pattern Catalog** | 7–11 multi-element body patterns + content-shape → first-choice-primitive table |
 | 5.2 | **Variation Inspirations** | 4–6 intentional variations per hybrid pattern (recorded per slide via executor.md §2 audit) |
-| 6.1–6.6 | Page anatomy | header / title / body / GM / footer rules |
+| 6.1–6.6 | Page anatomy | title bar / number pill (on request only) / body / bottom conclusion / footer rules |
 | 7 | Page flow | chapter slide cadence, agenda placement |
 | 8.1 | Chart role → template map | rhetorical role × `charts_index.json` template |
 | 8.2–8.4 | Chart / table styling | legend chrome, table header treatment, chart-takeaway adjacency |
@@ -210,8 +210,8 @@ decks inherit it.
 .codex/skills/slide/scripts/_py.sh .codex/skills/theme-init/scripts/preview_shells.py     # build _preview/index.html
 ```
 
-핵심 게이트: content 셸(`03_content`)은 라이트 유지 + `{{GOVERNING_MESSAGE}}`
-GM 라인 필수, 영구 락은 `validate_shells.py`가 FATAL로 검사한다. **5c 리뷰
+핵심 게이트: content 셸(`03_content`)은 라이트 유지 + `{{PAGE_TITLE}}` 제목 막대 필수,
+`{{GOVERNING_MESSAGE}}`·`{{PAGE_NUM}}`·`{{PAGE_EYEBROW}}`·`{{PAGE_PILL}}` 금지, 영구 락은 `validate_shells.py`가 FATAL로 검사한다. **5c 리뷰
 체크포인트는 BLOCKING** — render-first 프리뷰 루프를 사용자 승인까지
 반복하고, 승인 후 5d에서 DESIGN.md §6.0 + anti-slop-theme.md를 동기화한다.
 `_shell_src/`는 `/theme-init` 재실행 간 보존된다.
@@ -234,7 +234,7 @@ After the render completes:
    accent color and font chain.
 3. **Live slide build.** Run `/slide` on a 5-page sample brief. Generated
    SVGs under `svg_output/*.svg` must use the new accent hex, the full
-   active-theme font chain, and a GM line on every content slide.
+   active-theme font chain, and the title bar (no `.gm` line or page number) on every content slide.
 4. **PPTX export.** Run the standard post-processing (`total_md_split.py`
    → `finalize_svg.py` → `svg_to_pptx.py -s final`). Open in PowerPoint /
    Keynote / the mobile viewer — text must render in the primary font
@@ -410,7 +410,7 @@ remediation rules. A different aspect ratio is out of scope for
 |------|-----|
 | Canvas 1280×720 | Hard-coded in layout templates and executor's remediation math |
 | Serial pipeline discipline | Executor Step 6 main-agent ownership + sequential pages — see slide/SKILL.md §Global Execution Discipline |
-| GM line on every content slide | Core anti-slop principle (rule T6) — every theme must define its GM style hint |
+| Content slides: title bar, no `.gm` line / page number / section label | Master-deck page chrome (rule T6) — every theme keeps a bottom-conclusion hint (`voice.gm_style_hint`) |
 | Native SVG→PPTX (no image flattening) | The export pipeline's entire value prop |
 | Content shell stays light (no band / no spectrum) | The light-mode relaxation is scoped to the narrative band (cover/chapter/closing). `validate_shells.py` rejects a band fill or spectrum hue on `03_content` |
 | Composed shells pass `validate_shells.py` | Step 5 re-composition is free, but the four permanent locks above are enforced on every render |
@@ -439,7 +439,7 @@ voice.register          e.g. "Korean lecture / report"
 
 The other ~25 tokens (surface-alt, text-tertiary, border-strong, semantic
 colors + soft variants, full type scale, radius/stroke/spacing, icon
-pack, forbidden phrases, GM hint) fall back to safe defaults if the
+pack, forbidden phrases, bottom-conclusion hint) fall back to safe defaults if the
 guide doesn't specify them. Fill them in explicitly only when the guide
 calls for something different.
 
@@ -478,8 +478,8 @@ on-brand result than the grayscale fallback.
 | `accent-soft` | accent lightened by ~85% (mix with white at ~15% opacity), or use accent's hue at very high lightness (~92–95% L in HSL) | accent-tinted backgrounds for highlight columns / soft chips |
 | `accent-ink` | accent darkened by ~25–35% (mix with black at ~30% opacity), or drop ~20–25% L in HSL | pressed/active variant + dark-mode-safe accent |
 | `surface-alt` | bg darkened by 1–3% (warm brands: warmer; cool brands: cooler) | grouped-row stripes, subtle nesting |
-| `text-secondary` | text lightened ~30–40% toward bg (mid-gray that still passes 4.5:1 against surface) | captions, GM line |
-| `text-tertiary` | text lightened ~50–60% toward bg | page numbers, very-secondary annotations |
+| `text-secondary` | text lightened ~30–40% toward bg (mid-gray that still passes 4.5:1 against surface) | captions |
+| `text-tertiary` | text lightened ~50–60% toward bg | very-secondary annotations |
 | `border-strong` | border darkened ~20% (or one step darker on the same gray ramp) | emphasis dividers, table headers |
 | `positive-soft` / `negative-soft` / `warning-soft` | corresponding semantic hue at ~92% L (same recipe as `accent-soft`) | data badges, status pills |
 

@@ -6,7 +6,7 @@
 
 ## Core Mission
 
-Take the Strategist's Design Spec + Content Outline and generate SVG pages page-by-page into `<project_path>/svg_output/`, then write speaker notes to `<project_path>/notes/total.md`. Every page follows the active-theme (Jangpm) visual language: monochrome + single `#4633E3` accent, font chain `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif`, 1280×720, editorial, analytical, declarative tone.
+Take the Strategist's Design Spec + Content Outline and generate SVG pages page-by-page into `<project_path>/svg_output/`, then write speaker notes to `<project_path>/notes/total.md`. Every page follows the active-theme (Jangpm) visual language: monochrome + single `#4633E3` accent, font chain `Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif`, 1280×720, editorial, analytical, audience-facing tone.
 
 ---
 
@@ -75,8 +75,8 @@ The **Jangpm** template pack at `templates/layouts/jangpm/` is the only layout p
 | Page Type | Template | Adherence |
 |-----------|----------|-----------|
 | Cover | `01_cover.svg` | Inherit background/band, accent rule, typography scale; replace `{{TITLE}}`, `{{EYEBROW}}`, `{{SUBTITLE}}`, `{{PRESENTER}}`, `{{DATE}}` |
-| Chapter / Section | `02_chapter.svg` | Inherit numbering, eyebrow, title block; replace `{{CHAPTER_NUMBER}}`, `{{CHAPTER_LABEL}}`, `{{CHAPTER_TITLE}}`, `{{CHAPTER_SUMMARY}}`, `{{PAGE_NUM}}` |
-| Content | `03_content.svg` | Inherit headline bar + GM + page-number row. **Content area** (x=56, y=160, w=1168, h=480) is freely composed by Executor within the active-theme rules |
+| Chapter / Section | `02_chapter.svg` | Inherit numbering, eyebrow, title block; replace `{{CHAPTER_NUMBER}}`, `{{CHAPTER_LABEL}}`, `{{CHAPTER_TITLE}}`, `{{CHAPTER_SUMMARY}}` |
+| Content | `03_content.svg` | Inherit the title bar (accent bar + `{{PAGE_TITLE}}`); keep the bottom conclusion (`{{CONCLUSION}}`) only when the page needs one — delete it otherwise. No number pill, section label, `.gm` line, page number or source line (§6). **Content area** (x=56, y=160, w=1168, h=480) is freely composed by Executor within the active-theme rules |
 | Ending | `04_ending.svg` | Inherit layout/band; replace `{{CLOSING_LABEL}}`, `{{CLOSING_HEADLINE}}`, `{{CLOSING_ACCENT}}`, `{{CONTACT_LINE}}`, `{{PRESENTER}}`, `{{DATE}}` |
 
 
@@ -84,7 +84,7 @@ The **Jangpm** template pack at `templates/layouts/jangpm/` is the only layout p
 
 ```
 📝 **Template mapping**: `templates/layouts/jangpm/03_content.svg`
-🎯 **Adherence rules / layout strategy**: [brief note — e.g., "Headline + three-card grid + GM"]
+🎯 **Adherence rules / layout strategy**: [brief note — e.g., "Title bar + three-card grid"]
 ```
 
 No other template pack exists in this skill. If the user requests a different visual style, stop and direct them to run `/theme-init` to replace the active theme (this skill only renders decks in whatever theme is currently active).
@@ -101,7 +101,9 @@ Before generating page 1, output a confirmation block reading the Design Spec's 
 ✅ Typography: active-theme weights 400/500/600/700/800
 ✅ Body baseline: 15.2px (active-theme standard) — or 18.4px for relaxed density
 ✅ Font family chain: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif
-✅ GM line: present on every content slide, y=680, 15.2px / 700 / #6B7280 / centered
+✅ Title bar: accent bar x=52 y=84 14×42 + audience-facing title x=88 y=116, 32px / 700
+✅ No section label, .gm line, page number or source line; bottom conclusion only where needed (24.89px = 14pt on the 10in page / 700 / centered, y=680)
+✅ Text: ≤ 250 characters per content slide (spaces excluded)
 ```
 
 If any value conflicts with the Design Spec, stop — the Strategist's spec has drifted from the active-theme lock. Do NOT proceed.
@@ -113,7 +115,8 @@ Per content page, decide and record these judgments (one line each):
 ```
 ✏️ Variation applied: <chosen variation from DESIGN.md §5.2 Variation Inspirations for this pattern, OR "표준" (anchor only) — body slides only; structure family exempt>
 🎯 Focal point: <the page's dominant element — stat, headline, diagram, etc.> — visibly ~2× the weight of the next-largest element (via size, weight, or accent fill)
-💭 GM check: is the .gm an editorial so-what, not a title restatement? <yes/rewrite>
+💭 Title check: does the title speak to the audience (question / recommendation / topic-tip / 합니다체) on one line? <yes/rewrite>
+🔢 Text: <N> characters, spaces excluded — ≤ 250? <yes/cut>
 ```
 
 Then run the mechanical gate on the page and fix every safe-area / text-overlap / text-crossed-by-a-stroke WARN before the next page:
@@ -139,14 +142,14 @@ The checker measures real glyph advances, so its bounds and overlap numbers are 
 - **Variation = `표준` on a body slide AND ≥ 2 of the previous 3 body slides also `표준`**: pick one variation from this pattern's §5.2 Variation Inspirations and apply it (move 1 row to accent-soft, swap to mega-number lead, drop a divider band, asymmetric column split, etc.). Never apply more than one variation per slide — the cap of 2 accent events still holds.
 - **Accent > 2** (excluding chart ladders): downgrade the least semantically loaded accent use to `#1A1A1A` (text) or `#E5E7EB` (border).
 - **Focal point unclear**: promote one element (enlarge, bolden, accent) until it reaches ≥2× weight of the next-largest.
-- **GM restates title**: rewrite as an editorial insight.
-- **Type levels < 3**: add or re-weight a label/caption line to create a missing tier (uppercase eyebrow, promote a metric to title size).
+- **Bottom conclusion restates the title**: rewrite it as the so-what, or delete it.
+- **Type levels < 3**: add or re-weight a label/caption line to create a missing tier (an in-body label, promote a metric to title size).
 - **Bounds overflow** (checker safe-area WARN) — pick a fix based on the text's **tier**:
 
   **Title tier** — any `<text>` with `font-size ≥ 24` OR `font-weight ≥ 700`. This covers: cover title (display 56 / display-sm 40), page headline (32), card headline / section heading / table header / big-number metric (24+). **Never break a title across two lines and never split a single noun phrase / equation / colon-joined title.** Fix in this priority:
     1. **Widen the column** by shifting adjacent elements horizontally. Examples: in a 2-column (`56|784`) layout, move the right column to `880+` and shrink it, or collapse a sibling card's width; for a centered headline, expand the headline zone to full canvas width (`x=56, w=1168, text-anchor="start"` or `x=640, text-anchor="middle"`). If two columns both need space, re-plan the layout as 1-column or stack vertically.
     2. **Rewrite to shorter copy** only as a last resort — must preserve the semantic meaning (a cover title "X: 현재와 미래" must stay as "X: 현재와 미래" or fit in one line; do NOT drop the subtitle half onto a second line as a pseudo-subtitle).
-    3. Intentional subtitle / eyebrow lines are fine — they are separate `<text>` nodes with their own semantic role (smaller `font-size`, different `font-weight`, or labeled as subtitle in the design spec). What's forbidden is breaking a *single* phrase onto two lines because it didn't fit.
+    3. Intentional subtitle / in-body label lines are fine — they are separate `<text>` nodes with their own semantic role (smaller `font-size`, different `font-weight`, or labeled as subtitle in the design spec). What's forbidden is breaking a *single* phrase onto two lines because it didn't fit.
 
   **Body tier** — any `<text>` with `font-size < 24` AND `font-weight < 700` (e.g., body 15.2 / 18.4, caption 12). Default behavior: **prefer wider text boxes over line breaks**. Pick in this priority:
     1. **Widen the text's column first** (strongly preferred). Target: the single longest body sentence on the slide should fit on ONE line with ≥10% column headroom. Before falling back to line breaks, try these widenings in order:
@@ -171,7 +174,7 @@ This audit applies to **content slides only**. Cover / chapter / ending pages ar
 - **Main-agent ownership** — SVG generation MUST remain with the current main agent. Do NOT delegate page generation to general sub-agents. Each page's design depends on shared upstream context (source content, design spec, cross-page consistency). This is a hard rule from SKILL.md §Global Execution Discipline #6. The one exception is the opt-in Step 6 parallel path (only when the user asks for it): `fork` sub-agents inherit that context (`executor-steps-4-6.md` Step 6 *Parallel authoring*).
 - **Sequential pages** — after the Design Parameter Confirmation above, generate pages one at a time in one continuous pass. Do NOT batch (e.g., "5 pages at once"). SKILL.md #7. On the opt-in parallel path: two anchor pages in order, then one page per fork.
 - **Phased batch at the file level** (allowed):
-  1. **Visual Construction Phase** — all SVG pages in sequential page order, ensuring consistent headline placement, body rhythm, GM voice
+  1. **Visual Construction Phase** — all SVG pages in sequential page order, ensuring consistent title-bar placement, body rhythm, title voice
   2. **Logic Construction Phase** — after all SVGs are finalized, batch-write speaker notes for narrative coherence
 - **Proximity principle** — related elements close together; unrelated groups separated by increased space or a rule line
 - **Absolute spec adherence** — Canvas size, color palette, typography scale, and layout grid come from the Design Spec. No improvisation.
@@ -210,9 +213,9 @@ Flexible compositions within the content area (x=56, y=160, w=1168, h=480):
 | Report list with rule lines | Text-primary slides (anti Rule 15) | Stack items with `<line stroke="#E5E7EB" stroke-width="1"/>` between |
 
 Every layout MUST preserve:
-- Headline bar at top (y=56–140)
-- GM line at y=680 (centered, `#6B7280`, 15.2px, 700)
-- Page number at top-right or bottom-right (caption size, `#9CA3AF`)
+- Title bar at top (accent bar + title y=84–126)
+- When the page has a bottom conclusion: one line at y=680, or two lines at y=650 and y=682 with the body ending by y=616
+- No section label, `.gm` line, page number or source line
 
 ### Column-Count Sizing (Jangpm: Breath Over Symmetry)
 
@@ -336,7 +339,7 @@ Full lists in `anti-slop-core.md` (structural rules) and `anti-slop-theme.md` (t
 5. **No glow effects** — no `filter: drop-shadow(... rgba(…,0.5))` with colored glow
 6. **No decorative animations** — no `<animate>`, no `<animateTransform>`
 7. **No decorative partial borders** — no left-only colored strips on cards
-11. **No uncontrolled text density** — max 4–5 bullets, short sentences, controlled line length
+11. **No uncontrolled text density** — ≤ 250 characters per content slide (title, body and labels together, spaces excluded), max 4–5 bullets, short sentences, controlled line length
 13. **No decorative-only images** — every image must explain; no background wallpaper
 15. **No card-first layouts** — prefer text blocks + rule lines; cards are for genuine containment (metrics, callouts)
 16. **No accent-soft as default card background** — accent is scarce
@@ -348,24 +351,24 @@ Full lists in `anti-slop-core.md` (structural rules) and `anti-slop-theme.md` (t
 22. **Measured whitespace & quiet zone** — keep ~30% of the 1280×720 canvas unpainted; leave the top-right corner (x≥1024, y≤160) clear of primary content
 23. **Photographs stand alone** — never overlay `<text>` on an `<image>`; the caption sits outside the image's bounding box
 
-### Governing Message (GM) Rule — MANDATORY
+### Title Bar & Bottom Conclusion Rule
 
-Every **content** slide (page type `content`) MUST render a `.gm` line at the bottom:
-- Position: y=680, `text-anchor="middle"`, x=640
-- Style: `font-family` = full active-theme font chain, `font-size="15.2"`, `font-weight="700"`, `fill="#6B7280"`
-- Content: one-sentence Korean (or deck language) takeaway — the "so-what"
-- NOT a restatement of the title; the editorial lesson
+The content shell copies the presenter's master deck (Google Slides, 10×5.625in), so a slide pasted into it needs no clean-up:
+- **Title bar** — on every content slide: accent bar `<rect x="52" y="84" width="14" height="42">` + title at x=88, y=116, `font-size="32"`, one line, in a form that speaks to the audience (anti-slop-theme Rule T6).
+- **Number pill** — not by default; the presenter adds one in the master deck when needed. Draw it only when the user asks: `01. 최적 모델` in white 17.78px (10pt on the 10in page) / 700 on an accent rounded rect at x=50, y=28, h=34, rx=6; width = text width + 40.
+- **Bottom conclusion** — only when the page needs a takeaway its body does not already state: 24.89px (14pt on the 10in page) / 700 / `#1A1A1A`, `text-anchor="middle"`, x=640, y=680 (two lines: y=650 and y=682, body ends by y=616). One or two sentences — the so-what, never a restatement of the title.
+- **Not on the slide** — no section label (eyebrow) above or below the title, no `.gm` line, no page number (the master deck numbers its pages), no source line (sources go to the speaker notes, below). Add one only when the user asks for it.
 
-Title / chapter / ending slides do NOT carry `.gm`.
+Title / chapter / ending slides keep their own shells.
 
 ### Numbers and Sources (plan decks)
 
 `slide_plan.json` lists every number a slide shows in its `figures[]`, each with a kind (`source` · `calc` · `forecast` · `assumption` · `web`). Show only those numbers; a number the page needs but the plan lacks goes into the plan first (with its kind and basis). Mark the kind on the page:
 
-- **계산 · 전망 · 가정** — in body text, put the tag in the same run right after the number: `49%(계산)`. On a chart or table, say it once per page in its note or source line. Never tag a title, a subtitle, or a hero / KPI number; say the kind in the KPI label, a footnote or the source line instead.
-- **web** — on a deck built from given source files, a number from outside them (filled or corrected from the web in Step 5.5 / 5.6): say so once per page in its note or source line with `보강` and the publisher — `※ 45.2조는 원자료 밖 보강 — 삼성전자 2025 4분기 실적 발표(2026.1)`. Speaker notes alone are not enough. A deck built from a brief alone needs no `보강`; its source line names the publisher.
-- **source** — no tag; the source line names the publisher.
-- **Source line** — readable sources only: publisher, document, date (`출처: SK하이닉스 2025 실적 발표 · Counterpoint`). Never a file path, a plan id (`src_01`, `web_03`) or a model key.
+- **계산 · 전망 · 가정** — in body text, put the tag in the same run right after the number: `49%(계산)`. On a chart or table, put it in that value's label or its axis / legend label: `2027(전망)`. Never tag a title, a subtitle, or a hero / KPI number; say the kind in the KPI label instead (`2027 매출(전망)`).
+- **web** — on a deck built from given source files, a number from outside them (filled or corrected from the web in Step 5.5 / 5.6): tag it on the page with `보강` the same way (`45.2조(보강)`), and name the publisher in that page's speaker notes. A deck built from a brief alone needs no `보강`.
+- **source** — no tag; the speaker notes name the publisher.
+- **Sources live in the speaker notes, not on the slide.** No source or reference line at the bottom of the slide. End the page's notes with one line: `출처: SK하이닉스 2025 실적 발표 · Counterpoint` — readable sources only (publisher, document, date). Never a file path, a plan id (`src_01`, `web_03`) or a model key.
 
 ---
 
@@ -399,7 +402,7 @@ When a slide's job is a **diagram** — architecture, flowchart, sequence, state
 
 1. Pick the type from its §1 selection guide (if a table/paragraph says the same thing, don't draw).
 2. Obey that type's complexity budget + the single-accent focal rule (≤ 2 accent nodes).
-3. Emit native SVG per the §3 adaptation rules (inline attrs only, `<marker>` arrows, 4px grid, region on 1280×720, `.gm` line intact). Deep per-type conventions live in `.claude/skills/diagram-design/references/type-*.md`.
+3. Emit native SVG per the §3 adaptation rules (inline attrs only, `<marker>` arrows, 4px grid, region on 1280×720, title bar intact). Deep per-type conventions live in `.claude/skills/diagram-design/references/type-*.md`.
 
 This is the diagram counterpart to the chart handling above. It does NOT produce standalone HTML.
 
@@ -520,6 +523,10 @@ Labels MUST match deck content language. Never mix English markers with Korean b
 
 Jangpm's editorial voice extends to the speaker notes: declarative, analytical, third-person institutional. Avoid direct address ("여러분"), marketing tone, and motivational cheerleading. The notes are the instructor's analytic gloss, not a sales pitch.
 
+### Sources
+
+The slide carries no source line (§6 *Numbers and Sources*). When a page shows facts or numbers from a source, the last line of its notes names it: `출처: <publisher> · <document> (<date>)`.
+
 ### Task 2. Split into Per-Page Files
 
 `total_md_split.py` handles this automatically. Files are named to match SVGs (`01_표지.md`, `02_목차.md`). Backward-compatible `slide01.md` format is also supported but not used by this skill.
@@ -556,7 +563,7 @@ Final pre-save verification (items covered by §2 Per-Page Self-Audit are omitte
 - [ ] Icons are from `tabler-outline/` (bare line art, no wrapper), 2px stroke
 - [ ] Grid spacing is 8-multiple; card radius 12px; borders `1px solid #E5E7EB`
 - [ ] Filename is `NN_<korean_name>.svg` with two-digit prefix
-- [ ] Text density controlled (≤4–5 bullets, ≤4 cards)
+- [ ] Text density controlled (≤ 250 characters, ≤4–5 bullets, ≤4 cards)
 - [ ] Works in grayscale first (remove accent mentally — does hierarchy still hold?)
 
 If any check fails, fix before moving to the next page.

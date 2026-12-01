@@ -30,7 +30,7 @@ description: >
 > 4. **Gate before entry** — Check the 🚧 GATE prerequisites listed at the top of each step before starting it.
 > 5. **No speculative execution** — Don't pre-prepare content for later steps (e.g., writing SVG during the Strategist phase); later steps depend on the confirmed output of earlier ones.
 > 6. **Main agent writes the SVGs** — Executor Step 6 stays with the current main agent end-to-end. Page design depends on the full upstream context (source content, design spec, template mapping, image decisions, cross-page consistency), which a general sub-agent does not have. One exception: the opt-in Step 6 parallel path (only when the user asks for it) hands pages to `fork` sub-agents, which inherit this whole context (`executor-steps-4-6.md` Step 6 *Parallel authoring*).
-> 7. **One page at a time, one pass** — Generate SVG pages sequentially in one continuous pass, not in grouped batches (e.g., 5 pages at a time) — cross-page rhythm (headline position, GM voice, primitive rotation) depends on seeing the previous page. One exception: the opt-in Step 6 parallel path — two anchor pages in order, then one page per fork, never several pages per fork; the anchors carry the rhythm and the merge sweep checks it.
+> 7. **One page at a time, one pass** — Generate SVG pages sequentially in one continuous pass, not in grouped batches (e.g., 5 pages at a time) — cross-page rhythm (title-bar position, title voice, primitive rotation) depends on seeing the previous page. One exception: the opt-in Step 6 parallel path — two anchor pages in order, then one page per fork, never several pages per fork; the anchors carry the rhythm and the merge sweep checks it.
 
 > [!CAUTION]
 > ## 🚧 Fresh-Build Entry Gate (신규 제작 진입 게이트, MANDATORY)
@@ -192,7 +192,8 @@ cp ${SKILL_DIR}/templates/layouts/$THEME/design_spec.md <project_path>/templates
 - ⛔ **BLOCKING (사용자 확인 필수)**: Plan-Consuming은 active-theme lock 1화면 확인, Standalone은 Eight Confirmations 일괄 제시 — 명시적 사용자 확인 전 진행 금지. 예외: 요청에 `알아서`·`확인 없이`·`묻지 말고`가 있으면 확인 블록을 추천값으로 출력하고 바로 진행하며, `pipeline_status.json`과 design_spec §I에 `auto (<트리거>)`를 기록한다.
 - Plan-Consuming 필수 절차: `validate_plan.py` 재검증 → 슬라이드별 plan fingerprint 출력 (B-plan-fidelity 체크리스트).
 - 이미지가 제공된 경우 크기·비율 같은 레이아웃 정보는 `analyze_images.py` 출력(`image_analysis.csv`)에서 가져온다. 이미지를 Read 로 여는 것은 내용 확인용이다(내용이 배치를 정할 때, Step 5 생성 이미지 검수, Step 7 렌더 확인).
-- Step 4.5 Quality Floor (R2/R3/R4/R6 self-check) 통과 후에만 다음 스텝 진행. B-* 검증 스크립트(B-density / B-r2-simple / B-gm-simple / B-family-diversity / B-plan-count / B-plan-fidelity)는 SVG 를 읽으므로 Step 6 덱 스윕에서 돌린다.
+- Step 4.5 Quality Floor (R2/R3/R4/R6 self-check) 통과 후에만 다음 스텝 진행. B-* 검증 스크립트(B-density / B-chrome / B-r2-simple / B-family-diversity / B-plan-count / B-plan-fidelity)는 SVG 를 읽으므로 Step 6 덱 스윕에서 돌린다.
+- **강의안 삽입 요청** (`강의안에 넣을`·`강의 덱에 넣을`·`끼워 넣을`·`한 장짜리`·`슬라이드 한 장`): 표지·목차·마무리 없이 본문 쪽만 만든다. 장수를 말하지 않으면 한 장이다. Step 7.3 에서 `--gslides` 로 내보낸다. 보고서·제안서 덱은 표지·마무리를 그대로 둔다. 판정 SSOT: `executor-steps-4-6.md` Step 4.0 *Insert request*.
 
 ---
 
@@ -249,20 +250,22 @@ ${SKILL_DIR}/scripts/_py.sh ${SKILL_DIR}/scripts/svg_to_pptx.py <project_path> -
 # Use --only legacy  to only generate SVG image version
 # The native PPTX embeds the installed Pretendard TrueType faces (references/export.md);
 # --no-embed-fonts only when the user asks for a deck without embedded fonts
+# --gslides: 10×5.625in page (Google Slides default) instead of 13.333×7.5in — for slides
+#   going into a Google Slides deck (an insert request, or when the user asks)
 ```
 
 **Step 7.4** — Verify the deck (hard-fail quality gate):
 ```bash
 ${SKILL_DIR}/scripts/_py.sh ${SKILL_DIR}/scripts/verify_deck.py <project_path>
 ```
-- Runs the full gate: plan validation, stage parity, native PPTX integrity, **theme-palette compliance** (`svg_quality_checker.py --strict-theme` on `svg_output/`), image authenticity, governing-message discipline, canvas lock, mirror freshness.
+- Runs the full gate: plan validation, stage parity, native PPTX integrity, **theme-palette compliance** (`svg_quality_checker.py --strict-theme` on `svg_output/`), image authenticity, canvas lock, mirror freshness. It also WARNs on content pages that keep a section label, `.gm`-style line or page number, or run over 250 characters (spaces excluded).
 - When `officecli` is installed, the gate additionally runs OpenXML validation on the newest native PPTX (unopenable/corrupt file → hard fail; schema warnings → non-blocking WARN) and renders a contact sheet of the **exported PPTX itself** to `<project_path>/_pptx_render/<pptx-stem>-grid.png`. **Read that PNG** to eyeball overflow, collisions, and broken text in the converted deck — it complements (does not replace) the SVG-source review. Auto-skips when officecli is absent; the `OFFICECLI_BIN` env var forces a specific binary or disables the layer (empty value).
 - Off-theme colors fail the gate. Legitimate exceptions (e.g., partner brand colors) go in `<project_path>/.theme-color-allow` — one `#RRGGBB` per line.
 - The deck is **not done** until this step exits 0.
 
 > ❌ **NEVER** use `cp` as a substitute for `finalize_svg.py` — it performs multiple critical processing steps
 > ❌ **NEVER** export directly from `svg_output/` — MUST use `-s final` to export from `svg_final/`
-> ❌ **NEVER** add undocumented flags — only the documented `--only native` / `--only legacy` and, on the user's request, `--no-embed-fonts` (shown above) are permitted
+> ❌ **NEVER** add undocumented flags — only the documented `--only native` / `--only legacy`, `--gslides` for a Google Slides deck, and, on the user's request, `--no-embed-fonts` (shown above) are permitted
 > ❌ **NEVER** declare the deck complete while Step 7.4 fails — fix the reported issues, don't skip the gate
 
 ---
@@ -303,6 +306,6 @@ Before acting in a role, read its reference file (`references/strategist.md` / `
 
 ## Notes
 
-- Do NOT add undocumented flags to the post-processing commands — run them as-is, except for the documented `--only native` / `--only legacy` (and `--no-embed-fonts` when the user asks) on the export step
+- Do NOT add undocumented flags to the post-processing commands — run them as-is, except for the documented `--only native` / `--only legacy`, `--gslides` (Google Slides deck) and `--no-embed-fonts` (when the user asks) on the export step
 - Local preview: `${SKILL_DIR}/scripts/_py.sh -m http.server -d <project_path>/svg_final 8000`
 - **Troubleshooting**: If the user encounters issues during generation (layout overflow, export errors, blank images, etc.), recommend checking the project's known-issues tracker (GitHub Issues) — it collects fixes from real user reports
